@@ -250,7 +250,13 @@
             </button>
           </div>
 
-          <div id="dashboard-kpis" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3.5"></div>
+          <div class="space-y-2">
+            <div class="flex items-center justify-between px-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Store Overview</span>
+              <span class="text-[11px] font-medium text-slate-400">Tap any box to open details</span>
+            </div>
+            <div id="dashboard-kpis" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3.5"></div>
+          </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
             <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
@@ -377,7 +383,7 @@
                 </div>
 
                 <button type="button" id="pos-complete-bill-btn" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-base shadow-md transition">
-                  Complete &amp; Print Bill
+                  Complete &amp; Save Bill
                 </button>
               </div>
             </div>
@@ -831,10 +837,9 @@
         if (e.target.id === 'modal-overlay') closeModal();
       });
 
-      // --- Starter Grocery Catalogue (46 Realistic Indian Kirana Products with Grounded GST) ---
+      // --- Starter Grocery Catalogue ---
       function createStarterProducts() {
         const raw = [
-          // Staples & Grains
           ['Sona Masoori Rice (Loose)', 'Local', 'Staples & Grains', '1', 'kg', 48, 56, 52, 58, 54, 0, 120, 25, '8901001001'],
           ['India Gate Basmati Rice', 'India Gate', 'Staples & Grains', '5', 'kg', 490, 560, 530, 595, 545, 5, 18, 5, '8901001002'],
           ['Aashirvaad Shudh Chakki Atta', 'Aashirvaad', 'Flours & Atta', '5', 'kg', 215, 250, 235, 265, 242, 5, 24, 6, '8901725123'],
@@ -845,49 +850,41 @@
           ['Tata Sampann Toor Dal', 'Tata Sampann', 'Pulses & Dal', '1', 'kg', 155, 182, 170, 195, 176, 5, 16, 5, '8901001008'],
           ['Moong Dal (Yellow)', 'Tata Sampann', 'Pulses & Dal', '1', 'kg', 128, 150, 140, 160, 145, 5, 14, 5, '8901001009'],
           ['Chana Dal (Loose)', 'Local', 'Pulses & Dal', '1', 'kg', 84, 98, 92, 105, 95, 0, 35, 10, '8901001010'],
-          // Cooking Oils & Ghee
           ['Fortune Sunlite Sunflower Oil', 'Fortune', 'Oils & Ghee', '1', 'L', 118, 136, 128, 145, 132, 5, 36, 10, '8901001011'],
           ['Gold Winner Refined Oil', 'Gold Winner', 'Oils & Ghee', '1', 'L', 122, 140, 132, 148, 136, 5, 28, 8, '8901001012'],
           ['Dhara Mustard Oil', 'Dhara', 'Oils & Ghee', '1', 'L', 145, 168, 158, 175, 162, 5, 15, 5, '8901001013'],
           ['Nandini Pure Ghee', 'Nandini', 'Oils & Ghee', '500', 'ml', 290, 330, 315, 345, 322, 5, 12, 4, '8901001014'],
           ['Amul Cow Ghee', 'Amul', 'Oils & Ghee', '1', 'L', 580, 645, 620, 665, 635, 5, 6, 4, '8901001015'],
-          // Dairy & Eggs
           ['Nandini Toned Milk', 'Nandini', 'Dairy & Eggs', '500', 'ml', 21, 24, 23, 24, 24, 0, 48, 15, '8901001016'],
           ['Amul Taaza UHT Milk', 'Amul', 'Dairy & Eggs', '1', 'L', 66, 74, 71, 76, 72, 0, 20, 6, '8901001017'],
           ['Amul Butter', 'Amul', 'Dairy & Eggs', '100', 'g', 52, 58, 56, 60, 57, 5, 18, 6, '8901001018'],
           ['Amul Fresh Paneer', 'Amul', 'Dairy & Eggs', '200', 'g', 78, 90, 85, 95, 88, 0, 5, 6, '8901001019'],
           ['Farm Fresh Eggs (Tray 12)', 'Local', 'Dairy & Eggs', '12', 'pcs', 68, 84, 78, 90, 80, 0, 14, 5, '8901001020'],
           ['Modern White Bread', 'Modern', 'Dairy & Eggs', '400', 'g', 38, 45, 42, 45, 44, 0, 12, 5, '8901001021'],
-          // Spices & Sugar/Salt
           ['Tata Salt Iodized', 'Tata', 'Spices & Essentials', '1', 'kg', 23, 28, 26, 28, 27, 0, 55, 15, '8901001022'],
           ['Madhur Pure Sugar', 'Madhur', 'Spices & Essentials', '1', 'kg', 44, 52, 49, 55, 50, 5, 40, 10, '8901001023'],
           ['Everest Turmeric Powder', 'Everest', 'Spices & Essentials', '200', 'g', 54, 66, 61, 70, 64, 5, 22, 6, '8901001024'],
           ['MTR Red Chilli Powder', 'MTR', 'Spices & Essentials', '200', 'g', 72, 88, 82, 95, 85, 5, 19, 6, '8901001025'],
           ['Everest Garam Masala', 'Everest', 'Spices & Essentials', '100', 'g', 74, 90, 84, 96, 86, 5, 0, 6, '8901001026'],
-          // Tea, Coffee & Beverages
           ['Red Label Tea', 'Brooke Bond', 'Beverages', '250', 'g', 120, 142, 134, 150, 138, 5, 20, 6, '8901001027'],
           ['Tata Tea Gold', 'Tata', 'Beverages', '500', 'g', 250, 290, 275, 305, 282, 5, 11, 4, '8901001028'],
           ['Bru Instant Coffee', 'Bru', 'Beverages', '100', 'g', 185, 215, 205, 225, 210, 5, 14, 4, '8901001029'],
           ['Coca-Cola Pet Bottle', 'Coca-Cola', 'Beverages', '750', 'ml', 32, 40, 37, 40, 39, 40, 26, 8, '8901001030'],
           ['Real Mixed Fruit Juice', 'Real', 'Beverages', '1', 'L', 102, 120, 112, 130, 116, 5, 9, 4, '8901001031'],
-          // Biscuits & Snacks
           ['Parle-G Gold Biscuits', 'Parle', 'Biscuits & Snacks', '1', 'pack', 8, 10, 9.5, 10, 9.5, 5, 85, 20, '8901001032'],
           ['Britannia Good Day Cashew', 'Britannia', 'Biscuits & Snacks', '200', 'g', 32, 40, 37, 42, 38, 5, 34, 10, '8901001033'],
           ['Maggi 2-Minute Noodles', 'Nestle', 'Biscuits & Snacks', '70', 'g', 11.5, 14, 13, 14, 13.5, 5, 64, 15, '8901001034'],
           ['Haldiram Aloo Bhujia', 'Haldiram', 'Biscuits & Snacks', '200', 'g', 44, 55, 50, 58, 52, 5, 20, 6, '8901001035'],
           ['Lays Classic Salted', 'Lays', 'Biscuits & Snacks', '50', 'g', 16, 20, 18.5, 20, 19, 5, 3, 10, '8901001036'],
           ['Cadbury Dairy Milk', 'Cadbury', 'Biscuits & Snacks', '50', 'g', 36, 45, 42, 45, 43, 5, 28, 8, '8901001037'],
-          // Personal Care
           ['Lifebuoy Total Soap', 'Lifebuoy', 'Personal Care', '125', 'g', 30, 36, 34, 38, 35, 5, 38, 10, '8901001038'],
           ['Dettol Original Soap', 'Dettol', 'Personal Care', '125', 'g', 36, 44, 41, 45, 42, 5, 26, 8, '8901001039'],
           ['Colgate Strong Teeth', 'Colgate', 'Personal Care', '200', 'g', 96, 115, 108, 120, 112, 5, 19, 6, '8901001040'],
           ['Clinic Plus Shampoo', 'Clinic Plus', 'Personal Care', '340', 'ml', 180, 215, 202, 225, 208, 5, 10, 4, '8901001041'],
-          // Household & Cleaning
           ['Surf Excel Easy Wash', 'Surf Excel', 'Household & Cleaning', '1', 'kg', 112, 132, 125, 140, 128, 18, 18, 6, '8901001042'],
           ['Vim Dishwash Bar', 'Vim', 'Household & Cleaning', '200', 'g', 17, 22, 20, 22, 21, 18, 42, 10, '8901001043'],
           ['Harpic Power Plus', 'Harpic', 'Household & Cleaning', '500', 'ml', 85, 102, 96, 108, 99, 18, 14, 5, '8901001044'],
           ['Lizol Floor Cleaner', 'Lizol', 'Household & Cleaning', '500', 'ml', 92, 110, 104, 115, 106, 18, 0, 5, '8901001045'],
-          // Fresh Produce
           ['Fresh Onions', 'Farm Fresh', 'Fresh Produce', '1', 'kg', 34, 44, 40, 48, 42, 0, 35, 10, '8901001046'],
           ['Fresh Tomatoes', 'Farm Fresh', 'Fresh Produce', '1', 'kg', 26, 36, 32, 40, 34, 0, 24, 8, '8901001047']
         ];
@@ -900,14 +897,8 @@
         }));
       }
 
-      // --- Seed Store Data (Items Present, Sales & Stock Managed by Owner) ---
       function createSeedData(shopName, ownerName, withCatalogue = false) {
         const products = withCatalogue ? createStarterProducts() : [];
-        const customers = [];
-        const bills = [];
-        const movements = [];
-        const purchases = [];
-
         return {
           settings: {
             shopName: shopName || 'My Grocery Shop',
@@ -920,10 +911,10 @@
             gstMode: 'regular',
           },
           products,
-          bills,
-          purchases,
-          movements,
-          customers
+          bills: [],
+          purchases: [],
+          movements: [],
+          customers: []
         };
       }
 
@@ -1124,7 +1115,7 @@
 
       // --- Navigation ---
       const viewMeta = {
-        dashboard: ['Dashboard', 'Today’s sales, monthly/yearly totals, inventory value & alerts'],
+        dashboard: ['Dashboard', 'Today’s sales, GST collected, inventory value & alerts'],
         billing: ['New Bill (POS)', 'Fast billing with decimal quantities, auto GST & instant stock deduction'],
         products: ['Products', 'Manage catalogue, multiple price tiers, GST % & Excel/CSV import'],
         inventory: ['Inventory', 'Current stock valuation, stock movements, adjustments & returns'],
@@ -1200,6 +1191,192 @@
         return { billed: +billed.toFixed(2), paid: +paid.toFixed(2), balance: Math.max(0, +(billed - paid).toFixed(2)) };
       }
 
+      // --- Dedicated Info Modals for Dashboard Boxes ---
+      function openGSTCollectedModal() {
+        const completedBills = appData.bills.filter(b => b.status === 'Completed');
+        const totalGst = completedBills.reduce((s, b) => s + (Number(b.gstTotal) || 0), 0);
+        const totalTaxable = completedBills.reduce((s, b) => s + (Number(b.subtotal) - (Number(b.discountAmount) || 0)), 0);
+        const halfGst = +(totalGst / 2).toFixed(2);
+        const sgst = +(totalGst - halfGst).toFixed(2);
+
+        const gstBills = [...completedBills]
+          .filter(b => (Number(b.gstTotal) || 0) > 0)
+          .sort((a, b) => b.timestamp.localeCompare(a.timestamp));
+
+        const rowsHtml = gstBills.length ? gstBills.map(b => {
+          const bCgst = +(b.gstTotal / 2).toFixed(2);
+          const bSgst = +(b.gstTotal - bCgst).toFixed(2);
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="py-2 px-3 font-bold text-slate-900">${esc(b.billNumber)}<div class="text-[11px] font-normal text-slate-400">${esc(b.date)}</div></td>
+              <td class="py-2 px-2 text-right tabular-nums">${fmtINR(b.subtotal)}</td>
+              <td class="py-2 px-2 text-right tabular-nums text-slate-600">${fmtINR(bCgst)}</td>
+              <td class="py-2 px-2 text-right tabular-nums text-slate-600">${fmtINR(bSgst)}</td>
+              <td class="py-2 px-3 text-right font-extrabold text-indigo-700 tabular-nums">${fmtINR(b.gstTotal)}</td>
+              <td class="py-2 px-2 text-right"><button type="button" onclick="window.__swViewBill('${b.id}')" class="text-xs font-semibold text-emerald-600 hover:underline">Bill</button></td>
+            </tr>
+          `;
+        }).join('') : '<tr><td colspan="6" class="py-6 text-center text-slate-400">No GST collected on completed bills yet.</td></tr>';
+
+        openModal('GST Collected — Tax Breakdown & Ledger', `
+          <div class="rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-700 p-4 text-white space-y-3">
+            <div>
+              <div class="text-xs uppercase tracking-wider text-indigo-100 font-semibold">Total GST Collected (Completed Bills)</div>
+              <div class="text-2xl font-extrabold tabular-nums mt-0.5">${fmtINR(totalGst)}</div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-3 border-t border-white/20 text-xs">
+              <div>
+                <div class="text-indigo-100">CGST (50%)</div>
+                <div class="font-extrabold text-sm tabular-nums">${fmtINR(halfGst)}</div>
+              </div>
+              <div>
+                <div class="text-indigo-100">SGST (50%)</div>
+                <div class="font-extrabold text-sm tabular-nums">${fmtINR(sgst)}</div>
+              </div>
+              <div>
+                <div class="text-indigo-100">Taxable Sales</div>
+                <div class="font-extrabold text-sm tabular-nums">${fmtINR(totalTaxable)}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-1">
+            <h4 class="text-xs font-bold uppercase text-slate-500">Bill-by-Bill GST Log (${gstBills.length} bills)</h4>
+            <button type="button" id="modal-goto-reports-gst" class="text-xs font-bold text-indigo-600 hover:underline">Open Full Sales Reports →</button>
+          </div>
+
+          <div class="border border-slate-200 rounded-xl overflow-x-auto max-h-72">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 sticky top-0">
+                <tr>
+                  <th class="py-2 px-3">Bill #</th>
+                  <th class="py-2 px-2 text-right">Taxable</th>
+                  <th class="py-2 px-2 text-right">CGST</th>
+                  <th class="py-2 px-2 text-right">SGST</th>
+                  <th class="py-2 px-3 text-right">Total GST</th>
+                  <th class="py-2 px-2"></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">${rowsHtml}</tbody>
+            </table>
+          </div>
+        `);
+
+        const repBtn = document.getElementById('modal-goto-reports-gst');
+        if (repBtn) {
+          repBtn.addEventListener('click', () => {
+            closeModal();
+            navigateTo('reports');
+          });
+        }
+      }
+
+      function openSalesPeriodModal(period) {
+        const today = todayISO();
+        const ym = today.slice(0, 7);
+        const yr = today.slice(0, 4);
+        const completedBills = appData.bills.filter(b => b.status === 'Completed');
+
+        let title = "Today's Sales Details";
+        let filtered = completedBills.filter(b => b.date === today);
+        let rangeKey = 'daily';
+
+        if (period === 'month') {
+          title = `Monthly Sales Details (${ym})`;
+          filtered = completedBills.filter(b => b.date.startsWith(ym));
+          rangeKey = 'monthly';
+        } else if (period === 'year') {
+          title = `Yearly Sales Details (${yr})`;
+          filtered = completedBills.filter(b => b.date.startsWith(yr));
+          rangeKey = 'yearly';
+        }
+
+        const totalRev = filtered.reduce((s, b) => s + b.finalTotal, 0);
+        const totalGst = filtered.reduce((s, b) => s + (b.gstTotal || 0), 0);
+
+        const rowsHtml = filtered.length ? filtered.map(b => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2 px-3 font-bold">${esc(b.billNumber)}<div class="text-[11px] font-normal text-slate-400">${esc(b.date)}</div></td>
+            <td class="py-2 px-2 text-xs">${esc(b.paymentMode)}</td>
+            <td class="py-2 px-2 text-right tabular-nums text-indigo-600">${fmtINR(b.gstTotal)}</td>
+            <td class="py-2 px-3 text-right font-extrabold text-emerald-700 tabular-nums">${fmtINR(b.finalTotal)}</td>
+            <td class="py-2 px-2 text-right"><button type="button" onclick="window.__swViewBill('${b.id}')" class="text-xs font-semibold text-emerald-600 hover:underline">Receipt</button></td>
+          </tr>
+        `).join('') : '<tr><td colspan="5" class="py-6 text-center text-slate-400">No completed sales recorded for this period.</td></tr>';
+
+        openModal(title, `
+          <div class="grid grid-cols-3 gap-3">
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+              <div class="text-[11px] font-bold text-emerald-700 uppercase">Total Revenue</div>
+              <div class="text-base font-extrabold text-slate-900 tabular-nums mt-0.5">${fmtINR(totalRev)}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200">
+              <div class="text-[11px] font-bold text-indigo-700 uppercase">GST Collected</div>
+              <div class="text-base font-extrabold text-indigo-800 tabular-nums mt-0.5">${fmtINR(totalGst)}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-100 border border-slate-200">
+              <div class="text-[11px] font-bold text-slate-600 uppercase">Bills Count</div>
+              <div class="text-base font-extrabold text-slate-900 tabular-nums mt-0.5">${filtered.length}</div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-xs font-bold uppercase text-slate-500">Bills in Period</span>
+            <button type="button" id="modal-open-full-report" class="text-xs font-bold text-emerald-600 hover:underline">Open Full Sales Reports →</button>
+          </div>
+
+          <div class="border border-slate-200 rounded-xl overflow-x-auto max-h-72">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 sticky top-0">
+                <tr>
+                  <th class="py-2 px-3">Bill #</th>
+                  <th class="py-2 px-2">Mode</th>
+                  <th class="py-2 px-2 text-right">GST</th>
+                  <th class="py-2 px-3 text-right">Amount</th>
+                  <th class="py-2 px-2"></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">${rowsHtml}</tbody>
+            </table>
+          </div>
+        `);
+
+        const btn = document.getElementById('modal-open-full-report');
+        if (btn) {
+          btn.addEventListener('click', () => {
+            closeModal();
+            currentReportRange = rangeKey;
+            navigateTo('reports');
+          });
+        }
+      }
+
+      function handleDashboardBoxClick(action) {
+        if (action === 'gst') {
+          openGSTCollectedModal();
+        } else if (action === 'sales-today') {
+          openSalesPeriodModal('today');
+        } else if (action === 'sales-month') {
+          openSalesPeriodModal('month');
+        } else if (action === 'sales-year') {
+          openSalesPeriodModal('year');
+        } else if (action === 'bills') {
+          navigateTo('inventory');
+          const billsTab = document.getElementById('inv-tab-bills');
+          if (billsTab) billsTab.click();
+        } else if (action === 'products') {
+          navigateTo('products');
+        } else if (action === 'lowstock' || action === 'outofstock') {
+          navigateTo('lowstock');
+        } else if (action === 'inventory') {
+          navigateTo('inventory');
+          const stockTab = document.getElementById('inv-tab-stock');
+          if (stockTab) stockTab.click();
+        } else if (action === 'customers') {
+          navigateTo('customers');
+        }
+      }
+
       // --- 1. DASHBOARD ---
       function renderDashboard() {
         const today = todayISO();
@@ -1210,6 +1387,7 @@
         const todaySales = completedBills.filter(b => b.date === today).reduce((s, b) => s + b.finalTotal, 0);
         const monthSales = completedBills.filter(b => b.date.startsWith(ym)).reduce((s, b) => s + b.finalTotal, 0);
         const yearSales = completedBills.filter(b => b.date.startsWith(yr)).reduce((s, b) => s + b.finalTotal, 0);
+        const totalGstCollected = completedBills.reduce((s, b) => s + (Number(b.gstTotal) || 0), 0);
 
         const totalProducts = appData.products.length;
         const outOfStock = appData.products.filter(p => p.stock <= 0).length;
@@ -1218,24 +1396,33 @@
         const totalDues = appData.customers.reduce((s, c) => s + getCustomerSummary(c.id).balance, 0);
 
         const kpis = [
-          { label: "Today's Sales", val: fmtINR(todaySales), sub: `${completedBills.filter(b => b.date === today).length} bills today`, color: 'text-emerald-700' },
-          { label: 'Monthly Sales', val: fmtINR(monthSales), sub: 'Current month', color: 'text-slate-900' },
-          { label: 'Yearly Sales', val: fmtINR(yearSales), sub: `Year ${yr}`, color: 'text-slate-900' },
-          { label: 'Bills Generated', val: completedBills.length, sub: 'Completed bills', color: 'text-slate-900' },
-          { label: 'Total Products', val: totalProducts, sub: 'Active SKUs', color: 'text-slate-900' },
-          { label: 'Low-Stock Alerts', val: lowStock, sub: 'Need restocking', color: 'text-amber-600' },
-          { label: 'Out of Stock', val: outOfStock, sub: '0 qty remaining', color: 'text-rose-600' },
-          { label: 'Inventory Value', val: fmtINR(invValue), sub: 'At purchase cost', color: 'text-slate-900' },
-          { label: 'Customer Dues', val: fmtINR(totalDues), sub: 'Total unpaid udhaar', color: 'text-rose-600' }
+          { action: 'sales-today', label: "Today's Sales", val: fmtINR(todaySales), sub: `${completedBills.filter(b => b.date === today).length} bills today`, color: 'text-emerald-700', border: 'border-slate-200 hover:border-emerald-400' },
+          { action: 'gst', label: 'GST Collected', val: fmtINR(totalGstCollected), sub: `CGST ${fmtINR(totalGstCollected / 2)} · SGST ${fmtINR(totalGstCollected - (totalGstCollected / 2))}`, color: 'text-indigo-700', border: 'border-indigo-200 bg-indigo-50/40 hover:border-indigo-500' },
+          { action: 'sales-month', label: 'Monthly Sales', val: fmtINR(monthSales), sub: 'Current month', color: 'text-slate-900', border: 'border-slate-200 hover:border-emerald-400' },
+          { action: 'sales-year', label: 'Yearly Sales', val: fmtINR(yearSales), sub: `Year ${yr}`, color: 'text-slate-900', border: 'border-slate-200 hover:border-emerald-400' },
+          { action: 'bills', label: 'Bills Generated', val: completedBills.length, sub: 'Completed bills', color: 'text-slate-900', border: 'border-slate-200 hover:border-emerald-400' },
+          { action: 'products', label: 'Total Products', val: totalProducts, sub: 'Active SKUs', color: 'text-slate-900', border: 'border-slate-200 hover:border-emerald-400' },
+          { action: 'lowstock', label: 'Low-Stock Alerts', val: lowStock, sub: 'Need restocking', color: 'text-amber-600', border: 'border-slate-200 hover:border-amber-400' },
+          { action: 'outofstock', label: 'Out of Stock', val: outOfStock, sub: '0 qty remaining', color: 'text-rose-600', border: 'border-slate-200 hover:border-rose-400' },
+          { action: 'inventory', label: 'Inventory Value', val: fmtINR(invValue), sub: 'At purchase cost', color: 'text-slate-900', border: 'border-slate-200 hover:border-emerald-400' },
+          { action: 'customers', label: 'Customer Dues', val: fmtINR(totalDues), sub: 'Total unpaid udhaar', color: 'text-rose-600', border: 'border-slate-200 hover:border-rose-400' }
         ];
 
-        document.getElementById('dashboard-kpis').innerHTML = kpis.map(k => `
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-            <div class="text-xs font-semibold text-slate-500">${esc(k.label)}</div>
+        const kpiContainer = document.getElementById('dashboard-kpis');
+        kpiContainer.innerHTML = kpis.map(k => `
+          <button type="button" data-kpi-action="${k.action}" class="text-left bg-white rounded-2xl border ${k.border} p-4 shadow-sm hover:shadow-md active:scale-[0.98] transition flex flex-col justify-between group">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-xs font-semibold text-slate-500 group-hover:text-slate-800">${esc(k.label)}</span>
+              <span class="text-xs font-bold text-slate-400 group-hover:text-emerald-600 transition">→</span>
+            </div>
             <div class="text-xl font-extrabold mt-1 tabular-nums ${k.color}">${esc(k.val)}</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">${esc(k.sub)}</div>
-          </div>
+            <div class="text-[11px] text-slate-400 mt-0.5 truncate">${esc(k.sub)}</div>
+          </button>
         `).join('');
+
+        kpiContainer.querySelectorAll('[data-kpi-action]').forEach(btn => {
+          btn.addEventListener('click', () => handleDashboardBoxClick(btn.getAttribute('data-kpi-action')));
+        });
 
         // Best-selling products
         const prodAgg = {};
@@ -1676,7 +1863,7 @@
         posCart = [];
         document.getElementById('pos-discount-val').value = '0';
         renderPOS();
-        showToast(`Bill ${billNo} saved! Stock updated.`);
+        showToast(`Digital receipt ${billNo} saved! Stock updated.`);
         setTimeout(() => { isSubmittingBill = false; }, 500);
         showBillReceiptModal(newBill);
       });
@@ -1723,13 +1910,15 @@
               <div>CGST: <span class="tabular-nums">${fmtINR(halfGst)}</span> · SGST: <span class="tabular-nums">${fmtINR(bill.gstTotal - halfGst)}</span></div>
               <div class="text-base font-extrabold pt-1 border-t border-slate-200">Grand Total: ${fmtINR(bill.finalTotal)}</div>
             </div>
-            <div class="text-center text-[11px] text-slate-500 pt-2 border-t border-dashed border-slate-300">Thank you for shopping with us!</div>
+            <div class="text-center text-[11px] text-emerald-700 font-semibold pt-2 border-t border-dashed border-slate-300">Saved as Digital Receipt · Thank you for shopping with us!</div>
           </div>
           <div class="flex justify-end gap-2 pt-3 border-t border-slate-200 no-print">
-            <button type="button" id="btn-print-receipt" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">🖨️ Print Bill</button>
+            <button type="button" id="btn-print-receipt" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs">🖨️ Optional Print</button>
+            <button type="button" id="btn-done-receipt" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">Done (Saved)</button>
           </div>
         `;
-        openModal('Tax Invoice / Bill Receipt', receiptHtml);
+        openModal('Digital Tax Invoice / Receipt', receiptHtml);
+        document.getElementById('btn-done-receipt').addEventListener('click', closeModal);
         document.getElementById('btn-print-receipt').addEventListener('click', () => {
           document.getElementById('print-area').innerHTML = document.getElementById('receipt-content').outerHTML;
           document.getElementById('print-area').classList.remove('hidden');
@@ -1893,7 +2082,6 @@
           const minStock = parseFloat(document.getElementById('pf-min').value) || 0;
           const barcode = document.getElementById('pf-barcode').value.trim();
 
-          // Prevent duplicate products
           const dup = appData.products.find(x =>
             x.id !== pid &&
             x.name.toLowerCase() === name.toLowerCase() &&
@@ -2299,8 +2487,14 @@
       }
 
       function renderReports() {
+        document.querySelectorAll('.rep-range-btn').forEach(b => {
+          const isActive = b.getAttribute('data-range') === currentReportRange;
+          b.className = `rep-range-btn px-3.5 py-2 rounded-xl text-xs font-bold ${isActive ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700'}`;
+        });
+
         const bills = getFilteredReportBills();
         const totalSales = bills.reduce((s, b) => s + b.finalTotal, 0);
+        const totalGst = bills.reduce((s, b) => s + (b.gstTotal || 0), 0);
         let itemsSold = 0, grossProfit = 0;
         const prodQty = {}, dayMap = {};
 
@@ -2316,8 +2510,8 @@
 
         document.getElementById('report-kpis').innerHTML = [
           ['Total Sales', fmtINR(totalSales)],
+          ['GST Collected', fmtINR(totalGst)],
           ['Total Bills', bills.length],
-          ['Items Sold', itemsSold.toFixed(1)],
           ['Est. Gross Profit', fmtINR(grossProfit)],
           ['Highest-Sales Day', topDay ? `${topDay[0]} (${fmtINR(topDay[1])})` : '—']
         ].map(([l, v]) => `
@@ -2342,9 +2536,6 @@
       document.querySelectorAll('.rep-range-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           currentReportRange = btn.getAttribute('data-range');
-          document.querySelectorAll('.rep-range-btn').forEach(b => {
-            b.className = `rep-range-btn px-3.5 py-2 rounded-xl text-xs font-bold ${b === btn ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700'}`;
-          });
           renderReports();
         });
       });
