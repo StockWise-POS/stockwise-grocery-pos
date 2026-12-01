@@ -5,1122 +5,544 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="manifest.json" />
-  <title>StockWise POS &amp; Inventory Manager</title>
+  <title>StockWise POS - General Store</title>
   <style>
     :root {
       --bg: #f1f5f9;
-      --surface: #ffffff;
+      --card: #ffffff;
       --dark: #0f172a;
-      --dark-card: #1e293b;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --primary: #2563eb;
-      --bull: #10b981;
-      --bull-bg: #ecfdf5;
-      --bear: #ef4444;
-      --bear-bg: #fef2f2;
-      --warn: #f59e0b;
-      --warn-bg: #fffbeb;
-      --radius: 14px;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --blue: #2563eb;
+      --green: #10b981;
+      --red: #ef4444;
+      --amber: #f59e0b;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 82px;
-      line-height: 1.45;
+      padding-bottom: 84px;
     }
 
-    /* Top Header */
+    /* Header */
     header {
       background: var(--dark);
-      color: #ffffff;
+      color: #fff;
       padding: 14px 16px;
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: 30;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
     }
+    header h1 { font-size: 18px; font-weight: 800; }
+    header span { font-size: 12px; color: #34d399; font-weight: 700; }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    main { max-width: 820px; margin: 0 auto; padding: 12px; }
+    .tab-page { display: none; }
+    .tab-page.active { display: block; }
 
-    .brand-logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #10b981, #2563eb);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 15px;
-      color: #ffffff;
-    }
-
-    .brand h1 {
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: -0.2px;
-    }
-
-    .brand p {
-      font-size: 11px;
-      color: #94a3b8;
-    }
-
-    .status-badge {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(16, 185, 129, 0.16);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #10b981;
-      animation: blink 1.8s infinite;
-    }
-
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
-    }
-
-    main {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 14px;
-    }
-
-    .view {
-      display: none;
-    }
-
-    .view.active {
-      display: block;
-    }
-
-    /* Interactive Overview Cards */
-    .kpi-grid {
+    /* Overview Boxes */
+    .stats-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-
-    @media (min-width: 720px) {
-      .kpi-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .kpi-card {
-      background: var(--surface);
+    .stat-box {
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 13px;
-      box-shadow: var(--shadow);
-      cursor: pointer;
+      border-radius: 14px;
+      padding: 14px;
       text-align: left;
-      width: 100%;
-      transition: transform 0.12s ease, border-color 0.12s ease;
+      cursor: pointer;
     }
+    .stat-box:active { transform: scale(0.98); }
+    .stat-box small { display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
+    .stat-box strong { display: block; font-size: 22px; margin-top: 4px; }
+    .stat-box span { font-size: 11px; color: var(--blue); font-weight: 600; }
 
-    .kpi-card:hover {
-      border-color: var(--primary);
-    }
-
-    .kpi-card:active {
-      transform: scale(0.98);
-    }
-
-    .kpi-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-
-    .kpi-title {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .kpi-link {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .kpi-value {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.4px;
-    }
-
-    .kpi-sub {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    /* Stock Market Chart Card */
-    .market-card {
+    /* Stock Market Chart */
+    .market-box {
       background: var(--dark);
-      color: #f8fafc;
+      color: #fff;
       border-radius: 16px;
       padding: 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+      margin-bottom: 14px;
     }
-
-    .market-top {
+    .market-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin-bottom: 8px;
     }
-
-    .ticker-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: #94a3b8;
-      font-weight: 700;
-    }
-
-    .ticker-row {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      margin-top: 2px;
-    }
-
-    .ticker-val {
-      font-size: 26px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .ticker-change {
+    .market-title { font-size: 11px; color: #94a3b8; font-weight: 700; letter-spacing: 0.6px; }
+    .market-val { font-size: 28px; font-weight: 800; margin-top: 2px; }
+    .trend-tag {
+      display: inline-block;
       font-size: 12px;
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 6px;
-      font-variant-numeric: tabular-nums;
+      margin-left: 6px;
     }
+    .trend-up { background: rgba(16,185,129,0.2); color: #34d399; }
+    .trend-down { background: rgba(239,68,68,0.2); color: #f87171; }
+    .scrub-text { font-size: 12px; color: #cbd5e1; margin-bottom: 8px; min-height: 18px; }
 
-    .ticker-change.up {
-      background: rgba(16, 185, 129, 0.18);
-      color: #34d399;
-    }
-
-    .ticker-change.down {
-      background: rgba(239, 68, 68, 0.18);
-      color: #f87171;
-    }
-
-    .scrub-info {
-      font-size: 12px;
-      color: #cbd5e1;
-      margin-top: 4px;
-      min-height: 18px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .chart-controls {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .pill-group {
-      display: inline-flex;
-      background: var(--dark-card);
-      padding: 3px;
-      border-radius: 9px;
-      border: 1px solid #334155;
-    }
-
-    .pill-btn {
-      background: transparent;
+    .range-btns { display: flex; gap: 4px; background: #1e293b; padding: 3px; border-radius: 8px; }
+    .range-btn {
       border: none;
+      background: transparent;
       color: #94a3b8;
       font-size: 12px;
       font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 7px;
+      padding: 6px 10px;
+      border-radius: 6px;
       cursor: pointer;
     }
+    .range-btn.active { background: #334155; color: #fff; }
 
-    .pill-btn.active {
-      background: #334155;
-      color: #ffffff;
-    }
+    .chart-area { width: 100%; height: 200px; touch-action: pan-y; }
+    canvas { width: 100%; height: 100%; display: block; }
 
-    .canvas-box {
-      position: relative;
-      width: 100%;
-      height: 230px;
-      margin: 6px 0 12px;
-      touch-action: pan-y;
-    }
-
-    canvas#marketCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-      cursor: crosshair;
-    }
-
-    .market-footer {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      border-top: 1px solid #1e293b;
-      padding-top: 10px;
-    }
-
-    .m-box {
-      background: rgba(30, 41, 59, 0.7);
-      padding: 8px 10px;
-      border-radius: 10px;
-    }
-
-    .m-box span {
-      display: block;
-      font-size: 11px;
-      color: #94a3b8;
-    }
-
-    .m-box strong {
-      font-size: 14px;
-      color: #f8fafc;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Standard Cards, Inputs & Buttons */
+    /* Cards & Controls */
     .card {
-      background: var(--surface);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 14px;
       padding: 14px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
-    }
-
-    .card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       margin-bottom: 12px;
-      gap: 8px;
     }
-
-    .card-title {
-      font-size: 15px;
-      font-weight: 700;
-    }
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .card h2 { font-size: 16px; font-weight: 800; }
 
     input, select {
       width: 100%;
-      padding: 10px 12px;
+      padding: 12px;
       border: 1px solid var(--border);
       border-radius: 10px;
       font-size: 16px;
-      background: #ffffff;
-      color: var(--text);
-      outline: none;
-    }
-
-    input:focus, select:focus {
-      border-color: var(--primary);
+      background: #fff;
     }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 14px;
-      border-radius: 10px;
       border: none;
-      font-size: 14px;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      min-height: 42px;
+      min-height: 44px;
     }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-light { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); }
+    .btn-sm { padding: 7px 12px; font-size: 13px; min-height: 36px; }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .btn-bull {
-      background: var(--bull);
-      color: #ffffff;
-    }
-
-    .btn-outline {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-
-    .btn-sm {
-      padding: 6px 10px;
-      min-height: 34px;
-      font-size: 12px;
-    }
-
-    /* POS Layout */
-    .pos-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    @media (min-width: 780px) {
-      .pos-grid {
-        grid-template-columns: 1.35fr 1fr;
-        align-items: start;
-      }
-    }
-
-    .cat-bar {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
-      scrollbar-width: none;
-    }
-
-    .cat-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .cat-chip {
+    /* Category Bar */
+    .pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill {
       white-space: nowrap;
-      padding: 6px 12px;
+      padding: 8px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: #ffffff;
-      font-size: 12px;
+      background: #fff;
+      font-size: 13px;
       font-weight: 600;
-      color: var(--muted);
       cursor: pointer;
     }
+    .pill.active { background: var(--dark); color: #fff; border-color: var(--dark); }
 
-    .cat-chip.active {
-      background: var(--dark);
-      color: #ffffff;
-      border-color: var(--dark);
-    }
-
-    .items-grid {
+    /* POS Item Tiles */
+    .pos-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      max-height: 430px;
-      overflow-y: auto;
     }
-
-    .item-tile {
-      border: 1px solid var(--border);
+    .item-btn {
+      background: #fff;
+      border: 1.5px solid var(--border);
       border-radius: 12px;
-      padding: 10px;
-      background: #ffffff;
+      padding: 12px;
       text-align: left;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 6px;
+      min-height: 82px;
     }
+    .item-btn:active:not(:disabled) { border-color: var(--blue); background: #eff6ff; }
+    .item-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .item-btn strong { font-size: 14px; line-height: 1.3; }
+    .item-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+    .price-txt { font-size: 15px; font-weight: 800; color: var(--blue); }
+    .stock-tag { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: #ecfdf5; color: #047857; }
+    .stock-tag.low { background: #fffbeb; color: #b45309; }
+    .stock-tag.out { background: #fef2f2; color: #b91c1c; }
 
-    .item-tile:hover:not(:disabled) {
-      border-color: var(--primary);
+    /* Cart & Toggle */
+    .cart-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
     }
-
-    .item-tile:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
+    .qty-wrap { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
       background: #f8fafc;
-    }
-
-    .item-name {
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .item-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-    }
-
-    .item-price {
+      font-size: 18px;
       font-weight: 800;
-      color: var(--primary);
+      cursor: pointer;
     }
-
-    .badge {
-      font-size: 10px;
+    .pay-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+    .pay-opt {
+      padding: 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
       font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
     }
+    .pay-opt.active { border-color: var(--blue); background: #eff6ff; color: var(--blue); }
 
-    .badge-ok { background: var(--bull-bg); color: #047857; }
-    .badge-low { background: var(--warn-bg); color: #b45309; }
-    .badge-out { background: var(--bear-bg); color: #b91c1c; }
-
-    /* Cart */
-    .cart-row {
+    /* List Rows */
+    .list-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 0;
+      padding: 11px 0;
       border-bottom: 1px solid var(--border);
       gap: 8px;
     }
 
-    .qty-ctrl {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--bg);
-      padding: 3px;
-      border-radius: 8px;
-    }
-
-    .qty-btn {
-      width: 28px;
-      height: 28px;
-      border: none;
-      border-radius: 6px;
-      background: #ffffff;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .bill-line {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      margin-top: 6px;
-      color: var(--muted);
-    }
-
-    .bill-grand {
-      display: flex;
-      justify-content: space-between;
-      font-size: 17px;
-      font-weight: 800;
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
-    }
-
-    /* Tables */
-    .table-scroll {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 10px 8px;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    th {
-      font-size: 11px;
-      text-transform: uppercase;
-      color: var(--muted);
-      background: #f8fafc;
-    }
-
     /* Bottom Navigation */
-    nav.bottom-bar {
+    nav {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #ffffff;
+      bottom: 0; left: 0; right: 0;
+      background: #fff;
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      z-index: 45;
+      z-index: 35;
       padding-bottom: env(safe-area-inset-bottom);
     }
-
-    .nav-item {
+    nav button {
       border: none;
       background: transparent;
       padding: 10px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
       cursor: pointer;
     }
-
-    .nav-item.active {
-      color: var(--primary);
-    }
-
-    .nav-ico {
-      font-size: 18px;
-    }
+    nav button.active { color: var(--blue); }
+    nav button span { font-size: 19px; }
 
     /* Modal & Toast */
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 60;
+    .modal {
+      position: fixed; inset: 0;
+      background: rgba(15,23,42,0.55);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 50;
     }
-
-    .modal-bg.open {
-      display: flex;
-    }
-
-    .modal-card {
-      background: #ffffff;
+    .modal.open { display: flex; }
+    .modal-inner {
+      background: #fff;
       border-radius: 16px;
-      width: 100%;
-      max-width: 480px;
-      max-height: 85vh;
-      overflow-y: auto;
-      padding: 18px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      width: 100%; max-width: 440px; max-height: 82vh;
+      overflow-y: auto; padding: 16px;
     }
-
     .toast {
-      position: fixed;
-      top: 68px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--dark);
-      color: #ffffff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      z-index: 70;
-      display: none;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      position: fixed; top: 64px; left: 50%; transform: translateX(-50%);
+      background: var(--dark); color: #fff;
+      padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 700;
+      display: none; z-index: 60;
     }
   </style>
 </head>
 <body>
 
 <header>
-  <div class="brand">
-    <div class="brand-logo">SW</div>
-    <div>
-      <h1>StockWise POS</h1>
-      <p>General Store &amp; Inventory Manager</p>
-    </div>
-  </div>
-  <div class="status-badge">
-    <span class="status-dot"></span>
-    <span>STORE OPEN</span>
-  </div>
+  <h1>StockWise POS</h1>
+  <span>● General Store</span>
 </header>
 
 <div id="toast" class="toast"></div>
 
 <main>
-  <!-- ==================== 1. DASHBOARD & STOCK MARKET GRAPH ==================== -->
-  <section id="view-dashboard" class="view active">
-    <div class="kpi-grid">
-      <button class="kpi-card" onclick="openDrilldown('sales')">
-        <div class="kpi-head">
-          <span class="kpi-title">Today's Sales</span>
-          <span class="kpi-link">↗</span>
-        </div>
-        <div class="kpi-value" id="kpi-sales">₹0</div>
-        <div class="kpi-sub" id="kpi-bills">0 digital bills saved</div>
+  <!-- 1. HOME & STOCK MARKET GRAPH -->
+  <section id="page-home" class="tab-page active">
+    <div class="stats-grid">
+      <button class="stat-box" onclick="showPopup('sales')">
+        <small>Today's Sales ↗</small>
+        <strong id="stat-sales">₹0</strong>
+        <span id="stat-bills">0 bills saved</span>
       </button>
-
-      <button class="kpi-card" onclick="openDrilldown('items')">
-        <div class="kpi-head">
-          <span class="kpi-title">Store Items</span>
-          <span class="kpi-link">↗</span>
-        </div>
-        <div class="kpi-value" id="kpi-items">0</div>
-        <div class="kpi-sub" id="kpi-stock-val">Stock value ₹0</div>
+      <button class="stat-box" onclick="showPopup('items')">
+        <small>Store Items ↗</small>
+        <strong id="stat-items">0</strong>
+        <span>View full stock</span>
       </button>
-
-      <button class="kpi-card" onclick="openDrilldown('low')">
-        <div class="kpi-head">
-          <span class="kpi-title">Low / Out Stock</span>
-          <span class="kpi-link">↗</span>
-        </div>
-        <div class="kpi-value" id="kpi-low" style="color: var(--bear);">0</div>
-        <div class="kpi-sub">Tap to restock alerts</div>
+      <button class="stat-box" onclick="showPopup('low')">
+        <small>Low Stock Alerts ↗</small>
+        <strong id="stat-low" style="color:var(--red);">0</strong>
+        <span>Tap to restock</span>
       </button>
-
-      <button class="kpi-card" onclick="openDrilldown('dues')">
-        <div class="kpi-head">
-          <span class="kpi-title">Customer Dues</span>
-          <span class="kpi-link">↗</span>
-        </div>
-        <div class="kpi-value" id="kpi-dues" style="color: var(--warn);">₹0</div>
-        <div class="kpi-sub" id="kpi-due-users">0 pending khata</div>
+      <button class="stat-box" onclick="showPopup('dues')">
+        <small>Customer Dues ↗</small>
+        <strong id="stat-dues" style="color:var(--amber);">₹0</strong>
+        <span>Khata balance</span>
       </button>
     </div>
 
-    <!-- Stock Market Style Sales Chart -->
-    <div class="market-card">
-      <div class="market-top">
+    <!-- Stock Market Graph -->
+    <div class="market-box">
+      <div class="market-head">
         <div>
-          <div class="ticker-label">GENERAL STORE REVENUE INDEX (SW-GEN)</div>
-          <div class="ticker-row">
-            <span class="ticker-val" id="ticker-price">₹0</span>
-            <span class="ticker-change up" id="ticker-delta">▲ +0.0%</span>
-          </div>
-          <div class="scrub-info" id="scrub-info">Touch or hover chart to inspect session High, Low &amp; Close</div>
-        </div>
-
-        <div class="chart-controls">
-          <div class="pill-group" id="mode-group">
-            <button class="pill-btn active" data-mode="line" onclick="setChartMode('line')">Line</button>
-            <button class="pill-btn" data-mode="candle" onclick="setChartMode('candle')">Candles</button>
-          </div>
-          <div class="pill-group" id="range-group">
-            <button class="pill-btn" data-range="1D" onclick="setChartRange('1D')">1D</button>
-            <button class="pill-btn active" data-range="1W" onclick="setChartRange('1W')">1W</button>
-            <button class="pill-btn" data-range="1M" onclick="setChartRange('1M')">1M</button>
-            <button class="pill-btn" data-range="ALL" onclick="setChartRange('ALL')">ALL</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="canvas-box">
-        <canvas id="marketCanvas"></canvas>
-      </div>
-
-      <div class="market-footer">
-        <div class="m-box">
-          <span>Period High</span>
-          <strong id="m-high">₹0</strong>
-        </div>
-        <div class="m-box">
-          <span>Period Low</span>
-          <strong id="m-low">₹0</strong>
-        </div>
-        <div class="m-box">
-          <span>Avg / Session</span>
-          <strong id="m-avg">₹0</strong>
-        </div>
-      </div>
-    </div>
-
-    <!-- Saved Digital Bills -->
-    <div class="card">
-      <div class="card-head">
-        <span class="card-title">Recent Saved Digital Bills</span>
-        <button class="btn btn-primary btn-sm" onclick="switchTab('pos')">+ New Bill</button>
-      </div>
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Bill ID</th>
-              <th>Customer</th>
-              <th>Items</th>
-              <th>Status</th>
-              <th>Total</th>
-              <th>Receipt</th>
-            </tr>
-          </thead>
-          <tbody id="bills-tbody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 2. POS BILLING ==================== -->
-  <section id="view-pos" class="view">
-    <div class="pos-grid">
-      <div class="card">
-        <div class="card-head">
-          <span class="card-title">General Store Catalog</span>
-        </div>
-        <input type="text" id="pos-search" placeholder="Search rice, dal, oil, milk, soap..." oninput="renderCatalog()" style="margin-bottom:10px;" />
-        <div class="cat-bar" id="cat-bar"></div>
-        <div class="items-grid" id="items-grid"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <span class="card-title">Paperless Digital Bill</span>
-          <button class="btn btn-outline btn-sm" onclick="clearCart()">Clear</button>
-        </div>
-
-        <div id="cart-list" style="max-height: 240px; overflow-y: auto; margin-bottom: 10px;"></div>
-
-        <div class="two-col" style="margin-bottom: 10px;">
+          <div class="market-title">STORE SALES INDEX</div>
           <div>
-            <label style="font-size:11px; font-weight:700; color:var(--muted);">GST Mode</label>
-            <select id="gst-mode" onchange="renderCart()">
-              <option value="inclusive">GST Inclusive (MRP)</option>
-              <option value="exclusive">GST Exclusive (+Tax)</option>
-            </select>
-          </div>
-          <div>
-            <label style="font-size:11px; font-weight:700; color:var(--muted);">Payment Status</label>
-            <select id="pay-status">
-              <option value="Paid (Cash/UPI)">Paid (Cash / UPI)</option>
-              <option value="Due (Khata)">Due (Add to Khata)</option>
-            </select>
+            <span class="market-val" id="chart-price">₹0</span>
+            <span class="trend-tag trend-up" id="chart-trend">▲ +0%</span>
           </div>
         </div>
-
-        <div style="margin-bottom: 10px;">
-          <label style="font-size:11px; font-weight:700; color:var(--muted);">Customer Name (Required for Khata)</label>
-          <input type="text" id="bill-customer" list="customer-list" placeholder="Walk-in Customer or select name" />
-          <datalist id="customer-list"></datalist>
+        <div class="range-btns">
+          <button class="range-btn" onclick="setRange('1D', this)">1D</button>
+          <button class="range-btn active" onclick="setRange('1W', this)">1W</button>
+          <button class="range-btn" onclick="setRange('ALL', this)">ALL</button>
         </div>
-
-        <div class="bill-line">
-          <span>Taxable Subtotal</span>
-          <span id="bill-sub">₹0.00</span>
-        </div>
-        <div class="bill-line">
-          <span>CGST + SGST</span>
-          <span id="bill-gst">₹0.00</span>
-        </div>
-        <div class="bill-grand">
-          <span>Net Payable</span>
-          <span id="bill-net">₹0.00</span>
-        </div>
-
-        <button class="btn btn-bull" style="width:100%; margin-top:12px;" onclick="saveDigitalBill()">
-          Save Digital Bill (Paperless)
-        </button>
       </div>
+      <div class="scrub-text" id="scrub-text">Slide finger on graph to check daily sales</div>
+      <div class="chart-area">
+        <canvas id="stockChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Recent Digital Bills -->
+    <div class="card">
+      <div class="row-between">
+        <h2>Recent Saved Bills</h2>
+        <button class="btn btn-blue btn-sm" onclick="goTab('pos')">+ New Bill</button>
+      </div>
+      <div id="recent-bills"></div>
     </div>
   </section>
 
-  <!-- ==================== 3. INVENTORY ==================== -->
-  <section id="view-inventory" class="view">
+  <!-- 2. EASY POS BILLING -->
+  <section id="page-pos" class="tab-page">
+    <!-- Current Bill Box at Top for Easy Mobile Access -->
     <div class="card">
-      <div class="card-head">
-        <span class="card-title">General Store Inventory</span>
-        <button class="btn btn-primary btn-sm" onclick="openAddItemModal()">+ Add General Item</button>
+      <div class="row-between">
+        <h2>Current Bill (<span id="cart-count">0</span>)</h2>
+        <button class="btn btn-light btn-sm" onclick="clearCart()">Clear</button>
       </div>
-      <input type="text" id="inv-search" placeholder="Filter general store items..." oninput="renderInventory()" style="margin-bottom:10px;" />
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Item Name</th>
-              <th>Category</th>
-              <th>Price</th>
-              <th>GST</th>
-              <th>Stock</th>
-              <th>Restock</th>
-            </tr>
-          </thead>
-          <tbody id="inv-tbody"></tbody>
-        </table>
+
+      <div id="cart-items"></div>
+
+      <div class="pay-toggle">
+        <button class="pay-opt active" id="opt-paid" onclick="setPayMode('Paid')">Paid (Cash / UPI)</button>
+        <button class="pay-opt" id="opt-due" onclick="setPayMode('Due')">Credit (Khata)</button>
       </div>
+
+      <input type="text" id="cust-input" list="cust-names" placeholder="Customer name (optional for Cash, needed for Khata)" style="margin-bottom:10px;" />
+      <datalist id="cust-names"></datalist>
+
+      <div class="row-between" style="margin-top:6px;">
+        <span style="font-size:15px; font-weight:700;">Total Amount (MRP)</span>
+        <strong id="cart-total" style="font-size:22px; color:var(--blue);">₹0</strong>
+      </div>
+
+      <button class="btn btn-green" style="width:100%;" onclick="saveBill()">
+        Save Digital Bill
+      </button>
+    </div>
+
+    <!-- Tap-to-Add General Store Items -->
+    <div class="card">
+      <h2 style="margin-bottom:8px;">Tap Item to Add</h2>
+      <input type="text" id="search-pos" placeholder="Search rice, oil, milk, soap..." oninput="renderPosItems()" style="margin-bottom:10px;" />
+      <div class="pills" id="cat-pills"></div>
+      <div class="pos-grid" id="pos-items"></div>
     </div>
   </section>
 
-  <!-- ==================== 4. CUSTOMERS / KHATA ==================== -->
-  <section id="view-customers" class="view">
+  <!-- 3. STOCK / INVENTORY -->
+  <section id="page-stock" class="tab-page">
     <div class="card">
-      <div class="card-head">
-        <span class="card-title">Customer Directory &amp; Khata</span>
-        <button class="btn btn-primary btn-sm" onclick="openAddCustomerModal()">+ Add Customer</button>
+      <div class="row-between">
+        <h2>General Store Stock</h2>
+        <button class="btn btn-blue btn-sm" onclick="openAddItem()">+ Add Item</button>
       </div>
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Customer Name</th>
-              <th>Phone</th>
-              <th>Pending Due</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="cust-tbody"></tbody>
-        </table>
+      <input type="text" id="search-stock" placeholder="Search store items..." oninput="renderStockList()" style="margin-bottom:8px;" />
+      <div id="stock-list"></div>
+    </div>
+  </section>
+
+  <!-- 4. CUSTOMERS / KHATA -->
+  <section id="page-khata" class="tab-page">
+    <div class="card">
+      <div class="row-between">
+        <h2>Customer Khata</h2>
+        <button class="btn btn-blue btn-sm" onclick="openAddCust()">+ Add Customer</button>
       </div>
+      <div id="khata-list"></div>
     </div>
   </section>
 </main>
 
-<!-- Bottom Navigation Bar -->
-<nav class="bottom-bar">
-  <button class="nav-item active" id="nav-dashboard" onclick="switchTab('dashboard')">
-    <span class="nav-ico">📈</span>
-    <span>Market &amp; Home</span>
-  </button>
-  <button class="nav-item" id="nav-pos" onclick="switchTab('pos')">
-    <span class="nav-ico">🧾</span>
-    <span>POS Billing</span>
-  </button>
-  <button class="nav-item" id="nav-inventory" onclick="switchTab('inventory')">
-    <span class="nav-ico">📦</span>
-    <span>Inventory</span>
-  </button>
-  <button class="nav-item" id="nav-customers" onclick="switchTab('customers')">
-    <span class="nav-ico">👥</span>
-    <span>Customers</span>
-  </button>
+<nav>
+  <button class="active" id="nav-home" onclick="goTab('home')"><span>📈</span>Home</button>
+  <button id="nav-pos" onclick="goTab('pos')"><span>🧾</span>Billing</button>
+  <button id="nav-stock" onclick="goTab('stock')"><span>📦</span>Stock</button>
+  <button id="nav-khata" onclick="goTab('khata')"><span>👥</span>Khata</button>
 </nav>
 
-<!-- Drilldown / Form Modal -->
-<div class="modal-bg" id="modal-bg" onclick="if(event.target===this) closeModal()">
-  <div class="modal-card">
-    <div class="card-head">
-      <span class="card-title" id="modal-title">Details</span>
-      <button class="btn btn-outline btn-sm" onclick="closeModal()">Close</button>
+<div class="modal" id="modal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-inner">
+    <div class="row-between">
+      <h2 id="modal-title">Details</h2>
+      <button class="btn btn-light btn-sm" onclick="closeModal()">Close</button>
     </div>
-    <div id="modal-body"></div>
+    <div id="modal-content"></div>
   </div>
 </div>
 
 <script>
-  // ==================== GENERAL STORE CATALOG ====================
-  const GENERAL_STORE_ITEMS = [
-    { id: 'gs-1',  name: 'Sona Masoori Rice (1kg)',        category: 'Grains & Staples',   price: 62,  gst: 0,  stock: 48, minStock: 10 },
-    { id: 'gs-2',  name: 'Toor Dal (1kg)',                 category: 'Grains & Staples',   price: 158, gst: 0,  stock: 26, minStock: 8 },
-    { id: 'gs-3',  name: 'Whole Wheat Atta (5kg)',         category: 'Grains & Staples',   price: 245, gst: 5,  stock: 19, minStock: 5 },
-    { id: 'gs-4',  name: 'Refined Sugar (1kg)',            category: 'Grains & Staples',   price: 46,  gst: 5,  stock: 35, minStock: 10 },
-    { id: 'gs-5',  name: 'Iodized Salt (1kg)',             category: 'Grains & Staples',   price: 28,  gst: 0,  stock: 40, minStock: 10 },
-    { id: 'gs-6',  name: 'Sunflower Cooking Oil (1L)',     category: 'Cooking Oils',       price: 138, gst: 5,  stock: 22, minStock: 8 },
-    { id: 'gs-7',  name: 'Coconut Oil (500ml)',            category: 'Cooking Oils',       price: 115, gst: 5,  stock: 14, minStock: 5 },
-    { id: 'gs-8',  name: 'Pure Cow Ghee (500ml)',          category: 'Dairy & Bakery',     price: 330, gst: 12, stock: 9,  minStock: 4 },
-    { id: 'gs-9',  name: 'Fresh Toned Milk (500ml)',       category: 'Dairy & Bakery',     price: 26,  gst: 0,  stock: 30, minStock: 10 },
-    { id: 'gs-10', name: 'Curd Pouch (500g)',              category: 'Dairy & Bakery',     price: 34,  gst: 0,  stock: 18, minStock: 6 },
-    { id: 'gs-11', name: 'White Sandwich Bread',           category: 'Dairy & Bakery',     price: 45,  gst: 0,  stock: 12, minStock: 5 },
-    { id: 'gs-12', name: 'Farm Eggs (Pack of 6)',          category: 'Dairy & Bakery',     price: 48,  gst: 0,  stock: 16, minStock: 6 },
-    { id: 'gs-13', name: 'Tea Powder (250g)',              category: 'Beverages & Snacks', price: 110, gst: 5,  stock: 24, minStock: 6 },
-    { id: 'gs-14', name: 'Instant Coffee Jar (50g)',       category: 'Beverages & Snacks', price: 135, gst: 18, stock: 11, minStock: 4 },
-    { id: 'gs-15', name: 'Marie Biscuits (250g)',          category: 'Beverages & Snacks', price: 35,  gst: 18, stock: 32, minStock: 8 },
-    { id: 'gs-16', name: 'Instant Noodles (Pack of 4)',    category: 'Beverages & Snacks', price: 56,  gst: 18, stock: 20, minStock: 6 },
-    { id: 'gs-17', name: 'Turmeric Powder (200g)',         category: 'Spices',             price: 68,  gst: 5,  stock: 15, minStock: 5 },
-    { id: 'gs-18', name: 'Red Chilli Powder (200g)',       category: 'Spices',             price: 84,  gst: 5,  stock: 4,  minStock: 5 },
-    { id: 'gs-19', name: 'Bathing Soap Bar (125g)',        category: 'Personal Care',      price: 42,  gst: 18, stock: 36, minStock: 10 },
-    { id: 'gs-20', name: 'Herbal Toothpaste (150g)',       category: 'Personal Care',      price: 85,  gst: 18, stock: 17, minStock: 5 },
-    { id: 'gs-21', name: 'Detergent Powder (1kg)',         category: 'Household',          price: 128, gst: 18, stock: 3,  minStock: 5 },
-    { id: 'gs-22', name: 'Dishwash Liquid Bottle (500ml)', category: 'Household',          price: 105, gst: 18, stock: 0,  minStock: 4 }
+  const DEFAULT_ITEMS = [
+    { id: '1',  name: 'Sona Masoori Rice (1kg)',     cat: 'Groceries', price: 62,  stock: 45, min: 10 },
+    { id: '2',  name: 'Toor Dal (1kg)',              cat: 'Groceries', price: 158, stock: 25, min: 8 },
+    { id: '3',  name: 'Whole Wheat Atta (5kg)',      cat: 'Groceries', price: 245, stock: 18, min: 5 },
+    { id: '4',  name: 'Sugar (1kg)',                 cat: 'Groceries', price: 46,  stock: 34, min: 10 },
+    { id: '5',  name: 'Salt (1kg)',                  cat: 'Groceries', price: 28,  stock: 40, min: 10 },
+    { id: '6',  name: 'Sunflower Oil (1L)',          cat: 'Oil & Ghee', price: 138, stock: 20, min: 8 },
+    { id: '7',  name: 'Coconut Oil (500ml)',         cat: 'Oil & Ghee', price: 115, stock: 14, min: 5 },
+    { id: '8',  name: 'Cow Ghee (500ml)',            cat: 'Oil & Ghee', price: 330, stock: 9,  min: 4 },
+    { id: '9',  name: 'Fresh Milk (500ml)',          cat: 'Dairy & Bakery', price: 26,  stock: 30, min: 10 },
+    { id: '10', name: 'Curd Pouch (500g)',           cat: 'Dairy & Bakery', price: 34,  stock: 16, min: 6 },
+    { id: '11', name: 'Sandwich Bread',              cat: 'Dairy & Bakery', price: 45,  stock: 12, min: 5 },
+    { id: '12', name: 'Eggs (Pack of 6)',            cat: 'Dairy & Bakery', price: 48,  stock: 15, min: 6 },
+    { id: '13', name: 'Tea Powder (250g)',           cat: 'Snacks & Tea', price: 110, stock: 22, min: 6 },
+    { id: '14', name: 'Coffee Jar (50g)',            cat: 'Snacks & Tea', price: 135, stock: 10, min: 4 },
+    { id: '15', name: 'Marie Biscuits (250g)',       cat: 'Snacks & Tea', price: 35,  stock: 30, min: 8 },
+    { id: '16', name: 'Instant Noodles (4 Pack)',    cat: 'Snacks & Tea', price: 56,  stock: 18, min: 6 },
+    { id: '17', name: 'Turmeric Powder (200g)',      cat: 'Spices', price: 68,  stock: 15, min: 5 },
+    { id: '18', name: 'Red Chilli Powder (200g)',    cat: 'Spices', price: 84,  stock: 4,  min: 5 },
+    { id: '19', name: 'Bath Soap (125g)',            cat: 'Daily Care', price: 42,  stock: 35, min: 10 },
+    { id: '20', name: 'Detergent Powder (1kg)',      cat: 'Daily Care', price: 128, stock: 3,  min: 5 }
   ];
 
-  const INITIAL_CUSTOMERS = [
-    { id: 'cust-1', name: 'Ramesh Rao', phone: '98450 11223', due: 420 },
-    { id: 'cust-2', name: 'Suresh Shetty', phone: '99001 44556', due: 0 },
-    { id: 'cust-3', name: 'Lakshmi Pai', phone: '97412 77889', due: 185 }
+  const HISTORY = [
+    { label: '24 Nov', val: 2950 },
+    { label: '25 Nov', val: 3320 },
+    { label: '26 Nov', val: 3180 },
+    { label: '27 Nov', val: 3890 },
+    { label: '28 Nov', val: 4250 },
+    { label: '29 Nov', val: 4100 },
+    { label: '30 Nov', val: 4780 }
   ];
 
-  const MARKET_SESSIONS = [
-    { label: '01 Nov', open: 2850, high: 3420, low: 2790, close: 3280 },
-    { label: '05 Nov', open: 3280, high: 3690, low: 3150, close: 3540 },
-    { label: '09 Nov', open: 3540, high: 3610, low: 3120, close: 3210 },
-    { label: '13 Nov', open: 3210, high: 3980, low: 3190, close: 3890 },
-    { label: '17 Nov', open: 3890, high: 4350, low: 3760, close: 4210 },
-    { label: '21 Nov', open: 4210, high: 4410, low: 3920, close: 4050 },
-    { label: '25 Nov', open: 4050, high: 4790, low: 4010, close: 4680 },
-    { label: '28 Nov', open: 4680, high: 5120, low: 4520, close: 4960 },
-    { label: '30 Nov', open: 4960, high: 5490, low: 4880, close: 5340 }
-  ];
-
-  const STORAGE_KEY = 'stockwise_pos_general_v4';
-  let store = loadStore();
+  const DB_KEY = 'stockwise_easy_v1';
+  let data = loadData();
   let cart = [];
-  let activeCategory = 'All';
-  let chartMode = 'line';
+  let selectedCat = 'All';
+  let payMode = 'Paid';
   let chartRange = '1W';
-  let scrubIdx = -1;
+  let touchIdx = -1;
 
-  function loadStore() {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      try { return JSON.parse(saved); } catch (e) {}
-    }
-    const today = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
-    const initial = {
-      items: GENERAL_STORE_ITEMS,
-      customers: INITIAL_CUSTOMERS,
-      history: MARKET_SESSIONS,
+  function loadData() {
+    const raw = localStorage.getItem(DB_KEY);
+    if (raw) { try { return JSON.parse(raw); } catch (e) {} }
+    const init = {
+      items: DEFAULT_ITEMS,
+      customers: [
+        { id: 'c1', name: 'Ramesh Rao', phone: '9845011223', due: 420 },
+        { id: 'c2', name: 'Lakshmi Pai', phone: '9741277889', due: 185 }
+      ],
       bills: [
         {
-          id: 'SW-1001',
-          date: today,
-          time: '09:40 AM',
+          id: 'BILL-101',
+          time: '10:15 AM',
           customer: 'Walk-in Customer',
-          status: 'Paid (Cash/UPI)',
-          subtotal: 332.38,
-          gst: 16.62,
-          total: 349.00,
+          mode: 'Paid',
+          total: 262,
           items: [
             { name: 'Sona Masoori Rice (1kg)', qty: 2, price: 62 },
-            { name: 'Sunflower Cooking Oil (1L)', qty: 1, price: 138 },
-            { name: 'Tea Powder (250g)', qty: 1, price: 110 }
-          ]
-        },
-        {
-          id: 'SW-1002',
-          date: today,
-          time: '11:15 AM',
-          customer: 'Ramesh Rao',
-          status: 'Due (Khata)',
-          subtotal: 398.10,
-          gst: 21.90,
-          total: 420.00,
-          items: [
-            { name: 'Whole Wheat Atta (5kg)', qty: 1, price: 245 },
-            { name: 'Toor Dal (1kg)', qty: 1, price: 158 },
-            { name: 'Iodized Salt (1kg)', qty: 1, price: 28 }
+            { name: 'Sunflower Oil (1L)', qty: 1, price: 138 }
           ]
         }
       ]
     };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
-    return initial;
+    localStorage.setItem(DB_KEY, JSON.stringify(init));
+    return init;
   }
 
-  function persist() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+  function save() { localStorage.setItem(DB_KEY, JSON.stringify(data)); }
+
+  function msg(text) {
+    const t = document.getElementById('toast');
+    t.textContent = text;
+    t.style.display = 'block';
+    clearTimeout(t._id);
+    t._id = setTimeout(() => t.style.display = 'none', 2000);
   }
 
-  function toast(msg) {
-    const el = document.getElementById('toast');
-    el.textContent = msg;
-    el.style.display = 'block';
-    clearTimeout(el._t);
-    el._t = setTimeout(() => { el.style.display = 'none'; }, 2400);
+  function goTab(name) {
+    document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    document.getElementById('nav-' + name).classList.add('active');
+
+    if (name === 'home') { renderHome(); drawChart(); }
+    if (name === 'pos') { renderCatPills(); renderPosItems(); renderCart(); fillCustomers(); }
+    if (name === 'stock') renderStockList();
+    if (name === 'khata') renderKhataList();
   }
 
-  // ==================== NAVIGATION ====================
-  function switchTab(tab) {
-    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-    document.getElementById('view-' + tab).classList.add('active');
-    document.getElementById('nav-' + tab).classList.add('active');
-
-    if (tab === 'dashboard') {
-      renderDashboard();
-      drawMarketChart();
-    } else if (tab === 'pos') {
-      renderCategories();
-      renderCatalog();
-      renderCart();
-      refreshCustomerDatalist();
-    } else if (tab === 'inventory') {
-      renderInventory();
-    } else if (tab === 'customers') {
-      renderCustomers();
-    }
-  }
-
-  // ==================== STOCK MARKET CHART ====================
-  function getSeries() {
-    const todayTotal = store.bills.reduce((sum, b) => sum + b.total, 0);
-    const prev = store.history[store.history.length - 1];
-    const openVal = prev ? prev.close : 4800;
-    const closeVal = Math.max(todayTotal, 769);
-
-    const todayPoint = {
-      label: 'Today',
-      open: openVal,
-      high: Math.max(openVal, closeVal) + 310,
-      low: Math.min(openVal, closeVal) - 220,
-      close: closeVal
-    };
-
+  // ==================== STOCK MARKET GRAPH ====================
+  function getPoints() {
+    const todaySales = data.bills.reduce((s, b) => s + b.total, 0);
     if (chartRange === '1D') {
       return [
-        { label: '09:00', open: 120, high: 360, low: 110, close: 349 },
-        { label: '11:00', open: 349, high: 790, low: 340, close: 769 },
-        { label: '13:00', open: 769, high: 820, low: 640, close: 690 },
-        { label: '15:00', open: 690, high: 950, low: 680, close: 910 },
-        { label: 'Now',   open: 910, high: Math.max(910, todayTotal) + 80, low: Math.min(910, todayTotal) - 50, close: todayTotal }
+        { label: '9 AM', val: 262 },
+        { label: '12 PM', val: Math.max(480, todaySales * 0.6) },
+        { label: '3 PM', val: Math.max(610, todaySales * 0.85) },
+        { label: 'Now', val: todaySales }
       ];
     }
-
-    const full = [...store.history, todayPoint];
-    if (chartRange === '1W') return full.slice(-7);
-    if (chartRange === '1M') return full.slice(-10);
-    return full;
+    const list = [...HISTORY, { label: 'Today', val: Math.max(todaySales, 950) }];
+    return chartRange === '1W' ? list.slice(-7) : list;
   }
 
-  function setChartMode(mode) {
-    chartMode = mode;
-    document.querySelectorAll('#mode-group .pill-btn').forEach(b => {
-      b.classList.toggle('active', b.dataset.mode === mode);
-    });
-    drawMarketChart();
+  function setRange(r, btn) {
+    chartRange = r;
+    touchIdx = -1;
+    document.querySelectorAll('.range-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    drawChart();
   }
 
-  function setChartRange(range) {
-    chartRange = range;
-    scrubIdx = -1;
-    document.querySelectorAll('#range-group .pill-btn').forEach(b => {
-      b.classList.toggle('active', b.dataset.range === range);
-    });
-    drawMarketChart();
-  }
-
-  function drawMarketChart() {
-    const canvas = document.getElementById('marketCanvas');
+  function drawChart() {
+    const canvas = document.getElementById('stockChart');
     if (!canvas) return;
     const dpr = window.devicePixelRatio || 1;
     const rect = canvas.parentElement.getBoundingClientRect();
@@ -1129,678 +551,445 @@
 
     const ctx = canvas.getContext('2d');
     ctx.scale(dpr, dpr);
+    const w = rect.width, h = rect.height;
+    const pts = getPoints();
 
-    const w = rect.width;
-    const h = rect.height;
-    const series = getSeries();
-    if (!series.length) return;
-
-    const first = series[0].open;
-    const last = series[series.length - 1].close;
+    const first = pts[0].val;
+    const last = pts[pts.length - 1].val;
     const diff = last - first;
-    const pct = first > 0 ? ((diff / first) * 100).toFixed(1) : '0.0';
-    const isUp = diff >= 0;
+    const pct = first ? ((diff / first) * 100).toFixed(1) : '0.0';
+    const up = diff >= 0;
 
-    const focused = scrubIdx >= 0 && series[scrubIdx] ? series[scrubIdx] : series[series.length - 1];
-    document.getElementById('ticker-price').textContent = '₹' + Math.round(focused.close).toLocaleString('en-IN');
+    const active = touchIdx >= 0 && pts[touchIdx] ? pts[touchIdx] : pts[pts.length - 1];
+    document.getElementById('chart-price').textContent = '₹' + Math.round(active.val).toLocaleString('en-IN');
+    const trendEl = document.getElementById('chart-trend');
+    trendEl.textContent = `${up ? '▲' : '▼'} ${up ? '+' : ''}${pct}%`;
+    trendEl.className = 'trend-tag ' + (up ? 'trend-up' : 'trend-down');
 
-    const deltaEl = document.getElementById('ticker-delta');
-    deltaEl.textContent = `${isUp ? '▲' : '▼'} ${isUp ? '+' : ''}${pct}% (₹${Math.abs(Math.round(diff)).toLocaleString('en-IN')})`;
-    deltaEl.className = 'ticker-change ' + (isUp ? 'up' : 'down');
+    const max = Math.max(...pts.map(p => p.val)) * 1.1;
+    const min = Math.min(...pts.map(p => p.val)) * 0.85;
+    const padL = 8, padR = 48, padT = 14, padB = 22;
+    const pw = w - padL - padR, ph = h - padT - padB;
 
-    const maxVal = Math.max(...series.map(d => d.high));
-    const minVal = Math.min(...series.map(d => d.low));
-    const avgVal = series.reduce((s, d) => s + d.close, 0) / series.length;
-
-    document.getElementById('m-high').textContent = '₹' + Math.round(maxVal).toLocaleString('en-IN');
-    document.getElementById('m-low').textContent = '₹' + Math.round(minVal).toLocaleString('en-IN');
-    document.getElementById('m-avg').textContent = '₹' + Math.round(avgVal).toLocaleString('en-IN');
-
-    const padL = 10, padR = 54, padT = 16, padB = 26;
-    const plotW = w - padL - padR;
-    const plotH = h - padT - padB;
-    const span = Math.max(maxVal - minVal, 100);
-    const yMin = Math.max(0, minVal - span * 0.12);
-    const yMax = maxVal + span * 0.12;
-
-    const getX = i => padL + (series.length === 1 ? plotW / 2 : (i / (series.length - 1)) * plotW);
-    const getY = val => padT + plotH - ((val - yMin) / (yMax - yMin)) * plotH;
+    const xAt = i => padL + (i / (pts.length - 1)) * pw;
+    const yAt = v => padT + ph - ((v - min) / (max - min || 1)) * ph;
 
     ctx.clearRect(0, 0, w, h);
 
-    // Grid & Right Price Axis
-    ctx.font = '600 10px -apple-system, sans-serif';
-    ctx.textAlign = 'left';
-    for (let i = 0; i <= 4; i++) {
-      const ratio = i / 4;
-      const y = padT + ratio * plotH;
-      const val = yMax - ratio * (yMax - yMin);
-
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.13)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(padL, y);
-      ctx.lineTo(w - padR, y);
-      ctx.stroke();
-
-      ctx.fillStyle = '#64748b';
-      ctx.fillText('₹' + Math.round(val), w - padR + 6, y + 3);
+    // Grid + Price Labels
+    ctx.font = '600 10px sans-serif';
+    for (let i = 0; i <= 3; i++) {
+      const y = padT + (i / 3) * ph;
+      const val = max - (i / 3) * (max - min);
+      ctx.strokeStyle = 'rgba(148,163,184,0.15)';
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText('₹' + Math.round(val), w - padR + 5, y + 3);
     }
 
-    // X-Axis Labels
+    // X Labels
     ctx.textAlign = 'center';
-    series.forEach((pt, idx) => {
-      if (series.length <= 7 || idx % 2 === 0 || idx === series.length - 1) {
-        ctx.fillStyle = '#64748b';
-        ctx.fillText(pt.label, getX(idx), h - 6);
+    pts.forEach((p, i) => {
+      if (i % 2 === 0 || i === pts.length - 1) {
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillText(p.label, xAt(i), h - 5);
       }
     });
 
-    const strokeCol = isUp ? '#10b981' : '#ef4444';
+    const color = up ? '#10b981' : '#ef4444';
 
-    if (chartMode === 'line') {
-      const grad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
-      grad.addColorStop(0, isUp ? 'rgba(16, 185, 129, 0.34)' : 'rgba(239, 68, 68, 0.34)');
-      grad.addColorStop(1, 'rgba(15, 23, 42, 0.0)');
-
-      ctx.beginPath();
-      series.forEach((pt, i) => {
-        const x = getX(i), y = getY(pt.close);
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      });
-      ctx.lineTo(getX(series.length - 1), padT + plotH);
-      ctx.lineTo(getX(0), padT + plotH);
-      ctx.closePath();
-      ctx.fillStyle = grad;
-      ctx.fill();
-
-      ctx.beginPath();
-      series.forEach((pt, i) => {
-        const x = getX(i), y = getY(pt.close);
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      });
-      ctx.strokeStyle = strokeCol;
-      ctx.lineWidth = 2.6;
-      ctx.lineJoin = 'round';
-      ctx.stroke();
-
-      const lx = getX(series.length - 1);
-      const ly = getY(last);
-      ctx.beginPath();
-      ctx.arc(lx, ly, 4.5, 0, Math.PI * 2);
-      ctx.fillStyle = strokeCol;
-      ctx.fill();
-    } else {
-      const cw = Math.min(18, Math.max(7, (plotW / series.length) * 0.48));
-      series.forEach((pt, i) => {
-        const x = getX(i);
-        const yO = getY(pt.open);
-        const yC = getY(pt.close);
-        const yH = getY(pt.high);
-        const yL = getY(pt.low);
-        const col = pt.close >= pt.open ? '#10b981' : '#ef4444';
-
-        ctx.strokeStyle = col;
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.moveTo(x, yH);
-        ctx.lineTo(x, yL);
-        ctx.stroke();
-
-        const top = Math.min(yO, yC);
-        const bh = Math.max(4, Math.abs(yC - yO));
-        ctx.fillStyle = col;
-        ctx.fillRect(x - cw / 2, top, cw, bh);
-      });
-    }
-
-    // Current Price Dotted Line & Right Tag
-    const lastY = getY(last);
-    ctx.save();
-    ctx.setLineDash([4, 4]);
-    ctx.strokeStyle = strokeCol;
-    ctx.lineWidth = 1;
+    // Area Fill
+    const grad = ctx.createLinearGradient(0, padT, 0, padT + ph);
+    grad.addColorStop(0, up ? 'rgba(16,185,129,0.35)' : 'rgba(239,68,68,0.35)');
+    grad.addColorStop(1, 'rgba(15,23,42,0)');
     ctx.beginPath();
-    ctx.moveTo(padL, lastY);
-    ctx.lineTo(w - padR, lastY);
+    pts.forEach((p, i) => i === 0 ? ctx.moveTo(xAt(i), yAt(p.val)) : ctx.lineTo(xAt(i), yAt(p.val)));
+    ctx.lineTo(xAt(pts.length - 1), padT + ph);
+    ctx.lineTo(xAt(0), padT + ph);
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    // Line
+    ctx.beginPath();
+    pts.forEach((p, i) => i === 0 ? ctx.moveTo(xAt(i), yAt(p.val)) : ctx.lineTo(xAt(i), yAt(p.val)));
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2.8;
     ctx.stroke();
-    ctx.restore();
 
-    ctx.fillStyle = strokeCol;
-    ctx.fillRect(w - padR + 2, lastY - 9, padR - 4, 18);
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '700 10px -apple-system, sans-serif';
-    ctx.textAlign = 'left';
-    ctx.fillText('₹' + Math.round(last), w - padR + 5, lastY + 3);
+    // Live Dot
+    const lx = xAt(pts.length - 1), ly = yAt(last);
+    ctx.beginPath(); ctx.arc(lx, ly, 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = color; ctx.fill();
 
-    // Crosshair Scrubbing
-    if (scrubIdx >= 0 && series[scrubIdx]) {
-      const pt = series[scrubIdx];
-      const hx = getX(scrubIdx);
-      const hy = getY(pt.close);
-
-      ctx.save();
-      ctx.setLineDash([3, 3]);
-      ctx.strokeStyle = '#94a3b8';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(hx, padT);
-      ctx.lineTo(hx, padT + plotH);
-      ctx.stroke();
-      ctx.restore();
-
-      ctx.beginPath();
-      ctx.arc(hx, hy, 5.5, 0, Math.PI * 2);
-      ctx.fillStyle = '#ffffff';
-      ctx.fill();
-      ctx.lineWidth = 2.5;
-      ctx.strokeStyle = strokeCol;
-      ctx.stroke();
-
-      document.getElementById('scrub-info').textContent =
-        `${pt.label} • Open: ₹${Math.round(pt.open)} | High: ₹${Math.round(pt.high)} | Close: ₹${Math.round(pt.close)}`;
+    // Touch Crosshair
+    if (touchIdx >= 0 && pts[touchIdx]) {
+      const tx = xAt(touchIdx), ty = yAt(pts[touchIdx].val);
+      ctx.strokeStyle = '#cbd5e1'; ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(tx, padT); ctx.lineTo(tx, padT + ph); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(tx, ty, 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#fff'; ctx.fill();
+      document.getElementById('scrub-text').textContent = `${pts[touchIdx].label}: ₹${Math.round(pts[touchIdx].val)}`;
     } else {
-      document.getElementById('scrub-info').textContent =
-        'Touch or hover chart to inspect session High, Low & Close';
+      document.getElementById('scrub-text').textContent = 'Slide finger on graph to check daily sales';
     }
   }
 
-  function setupChartScrubbing() {
-    const canvas = document.getElementById('marketCanvas');
-    const move = clientX => {
-      const rect = canvas.getBoundingClientRect();
-      const series = getSeries();
-      const padL = 10, padR = 54;
-      const plotW = rect.width - padL - padR;
-      const relX = Math.max(0, Math.min(plotW, clientX - rect.left - padL));
-      const idx = Math.round((relX / plotW) * (series.length - 1));
-      if (idx !== scrubIdx) {
-        scrubIdx = idx;
-        drawMarketChart();
-      }
+  function initChartTouch() {
+    const c = document.getElementById('stockChart');
+    const move = x => {
+      const r = c.getBoundingClientRect();
+      const pts = getPoints();
+      const pw = r.width - 56;
+      const rel = Math.max(0, Math.min(pw, x - r.left - 8));
+      touchIdx = Math.round((rel / pw) * (pts.length - 1));
+      drawChart();
     };
-
-    canvas.addEventListener('mousemove', e => move(e.clientX));
-    canvas.addEventListener('touchmove', e => {
-      if (e.touches[0]) move(e.touches[0].clientX);
-    }, { passive: true });
-    canvas.addEventListener('mouseleave', () => {
-      scrubIdx = -1;
-      drawMarketChart();
-    });
+    c.addEventListener('mousemove', e => move(e.clientX));
+    c.addEventListener('touchmove', e => { if (e.touches[0]) move(e.touches[0].clientX); }, { passive: true });
+    c.addEventListener('mouseleave', () => { touchIdx = -1; drawChart(); });
   }
 
-  // ==================== DASHBOARD ====================
-  function renderDashboard() {
-    const sales = store.bills.reduce((s, b) => s + b.total, 0);
-    const stockVal = store.items.reduce((s, it) => s + (it.price * it.stock), 0);
-    const lowItems = store.items.filter(it => it.stock <= it.minStock);
-    const dues = store.customers.reduce((s, c) => s + c.due, 0);
-    const dueUsers = store.customers.filter(c => c.due > 0);
+  // ==================== HOME & POPUPS ====================
+  function renderHome() {
+    const sales = data.bills.reduce((s, b) => s + b.total, 0);
+    const low = data.items.filter(i => i.stock <= i.min).length;
+    const dues = data.customers.reduce((s, c) => s + c.due, 0);
 
-    document.getElementById('kpi-sales').textContent = '₹' + sales.toFixed(0);
-    document.getElementById('kpi-bills').textContent = `${store.bills.length} digital bills saved`;
-    document.getElementById('kpi-items').textContent = store.items.length;
-    document.getElementById('kpi-stock-val').textContent = 'Stock value ₹' + stockVal.toLocaleString('en-IN');
-    document.getElementById('kpi-low').textContent = lowItems.length;
-    document.getElementById('kpi-dues').textContent = '₹' + dues.toFixed(0);
-    document.getElementById('kpi-due-users').textContent = `${dueUsers.length} pending khata`;
+    document.getElementById('stat-sales').textContent = '₹' + sales;
+    document.getElementById('stat-bills').textContent = data.bills.length + ' bills saved';
+    document.getElementById('stat-items').textContent = data.items.length;
+    document.getElementById('stat-low').textContent = low;
+    document.getElementById('stat-dues').textContent = '₹' + dues;
 
-    document.getElementById('bills-tbody').innerHTML = store.bills.slice().reverse().map(b => `
-      <tr>
-        <td><strong>${b.id}</strong></td>
-        <td>${b.customer}</td>
-        <td>${b.items.length} items</td>
-        <td><span class="badge ${b.status.includes('Due') ? 'badge-low' : 'badge-ok'}">${b.status}</span></td>
-        <td><strong>₹${b.total.toFixed(2)}</strong></td>
-        <td><button class="btn btn-outline btn-sm" onclick="viewReceipt('${b.id}')">View</button></td>
-      </tr>
+    document.getElementById('recent-bills').innerHTML = data.bills.slice().reverse().map(b => `
+      <div class="list-row">
+        <div>
+          <strong>${b.id} • ${b.customer}</strong>
+          <div style="font-size:12px; color:var(--muted);">${b.time} • ${b.mode}</div>
+        </div>
+        <div style="text-align:right;">
+          <strong>₹${b.total}</strong><br>
+          <button class="btn btn-light btn-sm" onclick="viewBill('${b.id}')">View</button>
+        </div>
+      </div>
     `).join('');
   }
 
-  // ==================== DRILL-DOWN MODALS ====================
-  function openDrilldown(type) {
+  function showPopup(type) {
     const title = document.getElementById('modal-title');
-    const body = document.getElementById('modal-body');
+    const body = document.getElementById('modal-content');
 
     if (type === 'sales') {
-      title.textContent = "Today's Saved Digital Bills";
-      body.innerHTML = store.bills.slice().reverse().map(b => `
-        <div class="cart-row">
-          <div>
-            <strong>${b.id} • ${b.customer}</strong>
-            <div style="font-size:12px; color:var(--muted);">${b.time} • ${b.status}</div>
-          </div>
-          <div style="text-align:right;">
-            <strong>₹${b.total.toFixed(2)}</strong><br>
-            <button class="btn btn-outline btn-sm" onclick="viewReceipt('${b.id}')">Receipt</button>
-          </div>
+      title.textContent = "Today's Bills";
+      body.innerHTML = data.bills.slice().reverse().map(b => `
+        <div class="list-row">
+          <div><strong>${b.id}</strong> (${b.customer})<br><small>${b.mode}</small></div>
+          <strong>₹${b.total}</strong>
         </div>
       `).join('');
     } else if (type === 'items') {
-      title.textContent = 'General Store Stock List';
-      body.innerHTML = store.items.map(it => `
-        <div class="cart-row">
-          <div>
-            <strong>${it.name}</strong>
-            <div style="font-size:12px; color:var(--muted);">${it.category} • ₹${it.price}</div>
-          </div>
-          <span class="badge ${it.stock === 0 ? 'badge-out' : it.stock <= it.minStock ? 'badge-low' : 'badge-ok'}">
-            ${it.stock} left
-          </span>
+      title.textContent = 'All Store Items';
+      body.innerHTML = data.items.map(i => `
+        <div class="list-row">
+          <span>${i.name} (₹${i.price})</span>
+          <strong>${i.stock} left</strong>
         </div>
       `).join('');
     } else if (type === 'low') {
-      const low = store.items.filter(it => it.stock <= it.minStock);
-      title.textContent = 'Low & Out-of-Stock Alerts';
-      body.innerHTML = low.length ? low.map(it => `
-        <div class="cart-row">
-          <div>
-            <strong>${it.name}</strong>
-            <div style="font-size:12px; color:var(--bear);">Only ${it.stock} left (Min: ${it.minStock})</div>
-          </div>
-          <button class="btn btn-primary btn-sm" onclick="restock('${it.id}', 10); openDrilldown('low')">+10 Stock</button>
+      const alerts = data.items.filter(i => i.stock <= i.min);
+      title.textContent = 'Low Stock Items';
+      body.innerHTML = alerts.length ? alerts.map(i => `
+        <div class="list-row">
+          <div><strong>${i.name}</strong><br><small style="color:var(--red);">Only ${i.stock} left</small></div>
+          <button class="btn btn-blue btn-sm" onclick="addStock('${i.id}', 10); showPopup('low')">+10 Stock</button>
         </div>
-      `).join('') : '<p style="color:var(--muted);">All general store items are well stocked.</p>';
+      `).join('') : '<p>All items are well stocked.</p>';
     } else if (type === 'dues') {
-      const dueList = store.customers.filter(c => c.due > 0);
-      title.textContent = 'Pending Customer Khata Dues';
-      body.innerHTML = dueList.length ? dueList.map(c => `
-        <div class="cart-row">
+      const dues = data.customers.filter(c => c.due > 0);
+      title.textContent = 'Pending Khata Dues';
+      body.innerHTML = dues.length ? dues.map(c => `
+        <div class="list-row">
+          <div><strong>${c.name}</strong><br><small>${c.phone || ''}</small></div>
           <div>
-            <strong>${c.name}</strong>
-            <div style="font-size:12px; color:var(--muted);">${c.phone || 'No phone'}</div>
-          </div>
-          <div style="text-align:right;">
-            <strong style="color:var(--bear);">₹${c.due.toFixed(2)}</strong><br>
-            <button class="btn btn-bull btn-sm" onclick="settleDue('${c.id}'); openDrilldown('dues')">Mark Paid</button>
+            <strong style="color:var(--red);">₹${c.due}</strong>
+            <button class="btn btn-green btn-sm" onclick="clearDue('${c.id}'); showPopup('dues')">Paid</button>
           </div>
         </div>
-      `).join('') : '<p style="color:var(--muted);">No pending customer dues.</p>';
+      `).join('') : '<p>No pending dues.</p>';
     }
-
-    document.getElementById('modal-bg').classList.add('open');
+    document.getElementById('modal').classList.add('open');
   }
 
-  function closeModal() {
-    document.getElementById('modal-bg').classList.remove('open');
-  }
+  function closeModal() { document.getElementById('modal').classList.remove('open'); }
 
   // ==================== POS BILLING ====================
-  function renderCategories() {
-    const cats = ['All', ...new Set(store.items.map(i => i.category))];
-    document.getElementById('cat-bar').innerHTML = cats.map(c => `
-      <button class="cat-chip ${c === activeCategory ? 'active' : ''}" onclick="activeCategory='${c}'; renderCategories(); renderCatalog();">
-        ${c}
-      </button>
+  function renderCatPills() {
+    const cats = ['All', ...new Set(data.items.map(i => i.cat))];
+    document.getElementById('cat-pills').innerHTML = cats.map(c => `
+      <button class="pill ${c === selectedCat ? 'active' : ''}" onclick="selectedCat='${c}'; renderCatPills(); renderPosItems();">${c}</button>
     `).join('');
   }
 
-  function renderCatalog() {
-    const q = (document.getElementById('pos-search').value || '').toLowerCase();
-    const filtered = store.items.filter(it => {
-      const catOk = activeCategory === 'All' || it.category === activeCategory;
-      const qOk = it.name.toLowerCase().includes(q) || it.category.toLowerCase().includes(q);
-      return catOk && qOk;
-    });
+  function renderPosItems() {
+    const q = (document.getElementById('search-pos').value || '').toLowerCase();
+    const list = data.items.filter(i => (selectedCat === 'All' || i.cat === selectedCat) && i.name.toLowerCase().includes(q));
 
-    document.getElementById('items-grid').innerHTML = filtered.map(it => {
-      const cls = it.stock === 0 ? 'badge-out' : it.stock <= it.minStock ? 'badge-low' : 'badge-ok';
-      const txt = it.stock === 0 ? 'Out' : `${it.stock} left`;
+    document.getElementById('pos-items').innerHTML = list.map(i => {
+      const cls = i.stock === 0 ? 'out' : i.stock <= i.min ? 'low' : '';
       return `
-        <button class="item-tile" ${it.stock === 0 ? 'disabled' : ''} onclick="addItemToCart('${it.id}')">
-          <div class="item-name">${it.name}</div>
-          <div class="item-foot">
-            <span class="item-price">₹${it.price}</span>
-            <span class="badge ${cls}">${txt}</span>
+        <button class="item-btn" ${i.stock === 0 ? 'disabled' : ''} onclick="addToBill('${i.id}')">
+          <strong>${i.name}</strong>
+          <div class="item-bottom">
+            <span class="price-txt">₹${i.price}</span>
+            <span class="stock-tag ${cls}">${i.stock === 0 ? 'Out' : i.stock + ' left'}</span>
           </div>
         </button>
       `;
     }).join('');
   }
 
-  function addItemToCart(id) {
-    const item = store.items.find(i => i.id === id);
+  function addToBill(id) {
+    const item = data.items.find(i => i.id === id);
     if (!item || item.stock <= 0) return;
-
-    const found = cart.find(c => c.id === id);
-    if (found) {
-      if (found.qty >= item.stock) {
-        toast('Maximum stock reached');
-        return;
-      }
-      found.qty += 1;
+    const row = cart.find(c => c.id === id);
+    if (row) {
+      if (row.qty >= item.stock) return msg('No more stock');
+      row.qty++;
     } else {
-      cart.push({ id: item.id, name: item.name, price: item.price, gst: item.gst, qty: 1 });
+      cart.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
     }
     renderCart();
   }
 
-  function changeQty(id, delta) {
+  function stepQty(id, d) {
     const idx = cart.findIndex(c => c.id === id);
     if (idx === -1) return;
-    const item = store.items.find(i => i.id === id);
-    const next = cart[idx].qty + delta;
-
-    if (next <= 0) {
-      cart.splice(idx, 1);
-    } else if (item && next > item.stock) {
-      toast('Not enough stock available');
-      return;
-    } else {
-      cart[idx].qty = next;
-    }
+    const item = data.items.find(i => i.id === id);
+    const next = cart[idx].qty + d;
+    if (next <= 0) cart.splice(idx, 1);
+    else if (item && next > item.stock) return msg('Not enough stock');
+    else cart[idx].qty = next;
     renderCart();
   }
 
-  function clearCart() {
-    cart = [];
-    renderCart();
+  function clearCart() { cart = []; renderCart(); }
+
+  function setPayMode(m) {
+    payMode = m;
+    document.getElementById('opt-paid').classList.toggle('active', m === 'Paid');
+    document.getElementById('opt-due').classList.toggle('active', m === 'Due');
   }
 
   function renderCart() {
-    const list = document.getElementById('cart-list');
+    const box = document.getElementById('cart-items');
+    const count = cart.reduce((s, c) => s + c.qty, 0);
+    const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+
+    document.getElementById('cart-count').textContent = count;
+    document.getElementById('cart-total').textContent = '₹' + total;
+
     if (!cart.length) {
-      list.innerHTML = '<p style="font-size:13px; color:var(--muted); padding:14px 0;">Tap general store items on the left to add them to the bill.</p>';
-    } else {
-      list.innerHTML = cart.map(c => `
-        <div class="cart-row">
-          <div>
-            <div style="font-size:13px; font-weight:700;">${c.name}</div>
-            <div style="font-size:11px; color:var(--muted);">₹${c.price} × ${c.qty} (GST ${c.gst}%)</div>
-          </div>
-          <div class="qty-ctrl">
-            <button class="qty-btn" onclick="changeQty('${c.id}', -1)">−</button>
-            <strong style="font-size:13px; min-width:18px; text-align:center;">${c.qty}</strong>
-            <button class="qty-btn" onclick="changeQty('${c.id}', 1)">+</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    const mode = document.getElementById('gst-mode').value;
-    let sub = 0, tax = 0, net = 0;
-
-    cart.forEach(c => {
-      const base = c.price * c.qty;
-      if (mode === 'inclusive') {
-        const taxable = base / (1 + c.gst / 100);
-        sub += taxable;
-        tax += base - taxable;
-        net += base;
-      } else {
-        const gstAmt = base * (c.gst / 100);
-        sub += base;
-        tax += gstAmt;
-        net += base + gstAmt;
-      }
-    });
-
-    document.getElementById('bill-sub').textContent = '₹' + sub.toFixed(2);
-    document.getElementById('bill-gst').textContent = '₹' + tax.toFixed(2);
-    document.getElementById('bill-net').textContent = '₹' + net.toFixed(2);
-  }
-
-  function saveDigitalBill() {
-    if (!cart.length) {
-      toast('Add at least one item to save a bill');
+      box.innerHTML = '<p style="font-size:13px; color:var(--muted); padding:8px 0;">Tap items below to start billing.</p>';
       return;
     }
 
-    const status = document.getElementById('pay-status').value;
-    const rawName = (document.getElementById('bill-customer').value || '').trim();
-    const customer = rawName || 'Walk-in Customer';
-
-    if (status.includes('Due') && !rawName) {
-      toast('Enter customer name for Khata due');
-      return;
-    }
-
-    const mode = document.getElementById('gst-mode').value;
-    let sub = 0, tax = 0, net = 0;
-
-    cart.forEach(c => {
-      const base = c.price * c.qty;
-      if (mode === 'inclusive') {
-        const taxable = base / (1 + c.gst / 100);
-        sub += taxable;
-        tax += base - taxable;
-        net += base;
-      } else {
-        const gstAmt = base * (c.gst / 100);
-        sub += base;
-        tax += gstAmt;
-        net += base + gstAmt;
-      }
-      const inv = store.items.find(i => i.id === c.id);
-      if (inv) inv.stock = Math.max(0, inv.stock - c.qty);
-    });
-
-    if (status.includes('Due')) {
-      let cust = store.customers.find(c => c.name.toLowerCase() === customer.toLowerCase());
-      if (!cust) {
-        cust = { id: 'cust-' + Date.now(), name: customer, phone: '', due: 0 };
-        store.customers.push(cust);
-      }
-      cust.due += net;
-    }
-
-    const bill = {
-      id: 'SW-' + (1001 + store.bills.length),
-      date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short' }),
-      time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
-      customer,
-      status,
-      subtotal: sub,
-      gst: tax,
-      total: net,
-      items: cart.map(c => ({ name: c.name, qty: c.qty, price: c.price }))
-    };
-
-    store.bills.push(bill);
-    persist();
-
-    cart = [];
-    document.getElementById('bill-customer').value = '';
-    renderCart();
-    renderCatalog();
-    renderDashboard();
-    drawMarketChart();
-    toast(`Saved Digital Bill ${bill.id}`);
-    viewReceipt(bill.id);
-  }
-
-  function viewReceipt(billId) {
-    const b = store.bills.find(x => x.id === billId);
-    if (!b) return;
-
-    document.getElementById('modal-title').textContent = `Digital Receipt • ${b.id}`;
-    document.getElementById('modal-body').innerHTML = `
-      <div style="background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:14px;">
-        <div style="text-align:center; border-bottom:1px dashed var(--border); padding-bottom:10px; margin-bottom:10px;">
-          <strong>StockWise General Store</strong>
-          <div style="font-size:12px; color:var(--muted);">Paperless Digital Bill • ${b.date} ${b.time}</div>
+    box.innerHTML = cart.map(c => `
+      <div class="cart-line">
+        <div>
+          <strong>${c.name}</strong>
+          <div style="font-size:12px; color:var(--muted);">₹${c.price} × ${c.qty} = ₹${c.price * c.qty}</div>
         </div>
-        <div style="font-size:13px; margin-bottom:8px;">
-          <strong>Customer:</strong> ${b.customer}<br>
-          <strong>Status:</strong> ${b.status}
-        </div>
-        ${b.items.map(i => `
-          <div style="display:flex; justify-content:space-between; font-size:13px; padding:4px 0;">
-            <span>${i.name} × ${i.qty}</span>
-            <strong>₹${(i.price * i.qty).toFixed(2)}</strong>
-          </div>
-        `).join('')}
-        <div style="border-top:1px dashed var(--border); margin-top:8px; padding-top:8px; font-size:13px;">
-          <div style="display:flex; justify-content:space-between;"><span>Taxable Amount</span><span>₹${b.subtotal.toFixed(2)}</span></div>
-          <div style="display:flex; justify-content:space-between;"><span>CGST + SGST</span><span>₹${b.gst.toFixed(2)}</span></div>
-          <div style="display:flex; justify-content:space-between; font-size:16px; font-weight:800; margin-top:6px;">
-            <span>Total</span><span>₹${b.total.toFixed(2)}</span>
-          </div>
+        <div class="qty-wrap">
+          <button class="qty-btn" onclick="stepQty('${c.id}', -1)">−</button>
+          <strong>${c.qty}</strong>
+          <button class="qty-btn" onclick="stepQty('${c.id}', 1)">+</button>
         </div>
       </div>
-    `;
-    document.getElementById('modal-bg').classList.add('open');
-  }
-
-  // ==================== INVENTORY ====================
-  function renderInventory() {
-    const q = (document.getElementById('inv-search').value || '').toLowerCase();
-    const list = store.items.filter(it => it.name.toLowerCase().includes(q) || it.category.toLowerCase().includes(q));
-
-    document.getElementById('inv-tbody').innerHTML = list.map(it => {
-      const cls = it.stock === 0 ? 'badge-out' : it.stock <= it.minStock ? 'badge-low' : 'badge-ok';
-      return `
-        <tr>
-          <td><strong>${it.name}</strong></td>
-          <td>${it.category}</td>
-          <td>₹${it.price}</td>
-          <td>${it.gst}%</td>
-          <td><span class="badge ${cls}">${it.stock} units</span></td>
-          <td><button class="btn btn-outline btn-sm" onclick="restock('${it.id}', 10)">+10 Stock</button></td>
-        </tr>
-      `;
-    }).join('');
-  }
-
-  function restock(id, qty) {
-    const item = store.items.find(i => i.id === id);
-    if (!item) return;
-    item.stock += qty;
-    persist();
-    renderInventory();
-    renderDashboard();
-    toast(`Added +${qty} to ${item.name}`);
-  }
-
-  function openAddItemModal() {
-    document.getElementById('modal-title').textContent = 'Add General Store Item';
-    document.getElementById('modal-body').innerHTML = `
-      <div style="display:grid; gap:10px;">
-        <input type="text" id="new-name" placeholder="Item Name (e.g. Basmati Rice 1kg)" />
-        <select id="new-cat">
-          <option>Grains & Staples</option>
-          <option>Cooking Oils</option>
-          <option>Dairy & Bakery</option>
-          <option>Beverages & Snacks</option>
-          <option>Spices</option>
-          <option>Personal Care</option>
-          <option>Household</option>
-        </select>
-        <div class="two-col">
-          <input type="number" id="new-price" placeholder="Price (₹)" />
-          <select id="new-gst">
-            <option value="0">GST 0%</option>
-            <option value="5">GST 5%</option>
-            <option value="12">GST 12%</option>
-            <option value="18">GST 18%</option>
-          </select>
-        </div>
-        <div class="two-col">
-          <input type="number" id="new-stock" placeholder="Opening Stock" />
-          <input type="number" id="new-min" placeholder="Low Stock Alert" value="5" />
-        </div>
-        <button class="btn btn-primary" onclick="saveNewItem()">Save Item to Store</button>
-      </div>
-    `;
-    document.getElementById('modal-bg').classList.add('open');
-  }
-
-  function saveNewItem() {
-    const name = document.getElementById('new-name').value.trim();
-    const category = document.getElementById('new-cat').value;
-    const price = parseFloat(document.getElementById('new-price').value);
-    const gst = parseFloat(document.getElementById('new-gst').value);
-    const stock = parseInt(document.getElementById('new-stock').value, 10);
-    const minStock = parseInt(document.getElementById('new-min').value, 10) || 5;
-
-    if (!name || isNaN(price) || isNaN(stock)) {
-      toast('Enter item name, price, and stock');
-      return;
-    }
-
-    store.items.unshift({
-      id: 'gs-' + Date.now(),
-      name,
-      category,
-      price,
-      gst,
-      stock,
-      minStock
-    });
-    persist();
-    closeModal();
-    renderInventory();
-    renderDashboard();
-    toast(`Added ${name}`);
-  }
-
-  // ==================== CUSTOMERS ====================
-  function refreshCustomerDatalist() {
-    document.getElementById('customer-list').innerHTML = store.customers.map(c =>
-      `<option value="${c.name}"></option>`
-    ).join('');
-  }
-
-  function renderCustomers() {
-    document.getElementById('cust-tbody').innerHTML = store.customers.map(c => `
-      <tr>
-        <td><strong>${c.name}</strong></td>
-        <td>${c.phone || '—'}</td>
-        <td><strong style="color:${c.due > 0 ? 'var(--bear)' : 'var(--bull)'};">₹${c.due.toFixed(2)}</strong></td>
-        <td>
-          ${c.due > 0
-            ? `<button class="btn btn-bull btn-sm" onclick="settleDue('${c.id}')">Settle Due</button>`
-            : '<span class="badge badge-ok">Clear</span>'}
-        </td>
-      </tr>
     `).join('');
   }
 
-  function settleDue(id) {
-    const c = store.customers.find(x => x.id === id);
-    if (!c) return;
-    c.due = 0;
-    persist();
-    renderCustomers();
-    renderDashboard();
-    toast(`Cleared Khata due for ${c.name}`);
+  function saveBill() {
+    if (!cart.length) return msg('Add items first');
+    const rawCust = document.getElementById('cust-input').value.trim();
+    if (payMode === 'Due' && !rawCust) return msg('Enter customer name for Khata');
+
+    const customer = rawCust || 'Walk-in Customer';
+    const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+
+    cart.forEach(c => {
+      const it = data.items.find(i => i.id === c.id);
+      if (it) it.stock = Math.max(0, it.stock - c.qty);
+    });
+
+    if (payMode === 'Due') {
+      let cust = data.customers.find(c => c.name.toLowerCase() === customer.toLowerCase());
+      if (!cust) {
+        cust = { id: 'c' + Date.now(), name: customer, phone: '', due: 0 };
+        data.customers.push(cust);
+      }
+      cust.due += total;
+    }
+
+    const bill = {
+      id: 'BILL-' + (101 + data.bills.length),
+      time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
+      customer,
+      mode: payMode,
+      total,
+      items: cart.map(c => ({ ...c }))
+    };
+
+    data.bills.push(bill);
+    save();
+    cart = [];
+    document.getElementById('cust-input').value = '';
+    renderCart();
+    renderPosItems();
+    msg('Bill Saved!');
+    viewBill(bill.id);
   }
 
-  function openAddCustomerModal() {
-    document.getElementById('modal-title').textContent = 'Add Store Customer';
-    document.getElementById('modal-body').innerHTML = `
-      <div style="display:grid; gap:10px;">
-        <input type="text" id="cust-name" placeholder="Customer Name" />
-        <input type="tel" id="cust-phone" placeholder="Mobile Number" />
-        <button class="btn btn-primary" onclick="saveNewCustomer()">Save Customer</button>
+  function viewBill(id) {
+    const b = data.bills.find(x => x.id === id);
+    if (!b) return;
+    document.getElementById('modal-title').textContent = b.id;
+    document.getElementById('modal-content').innerHTML = `
+      <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">
+        Customer: <strong>${b.customer}</strong> • ${b.time} • ${b.mode}
+      </p>
+      ${b.items.map(i => `
+        <div class="list-row">
+          <span>${i.name} × ${i.qty}</span>
+          <strong>₹${i.price * i.qty}</strong>
+        </div>
+      `).join('')}
+      <div class="row-between" style="margin-top:12px; font-size:18px;">
+        <strong>Total</strong>
+        <strong style="color:var(--blue);">₹${b.total}</strong>
       </div>
     `;
-    document.getElementById('modal-bg').classList.add('open');
+    document.getElementById('modal').classList.add('open');
   }
 
-  function saveNewCustomer() {
-    const name = document.getElementById('cust-name').value.trim();
-    const phone = document.getElementById('cust-phone').value.trim();
-    if (!name) {
-      toast('Enter customer name');
-      return;
-    }
-    store.customers.push({ id: 'cust-' + Date.now(), name, phone, due: 0 });
-    persist();
+  // ==================== STOCK & KHATA ====================
+  function renderStockList() {
+    const q = (document.getElementById('search-stock').value || '').toLowerCase();
+    const list = data.items.filter(i => i.name.toLowerCase().includes(q));
+    document.getElementById('stock-list').innerHTML = list.map(i => `
+      <div class="list-row">
+        <div>
+          <strong>${i.name}</strong>
+          <div style="font-size:12px; color:var(--muted);">₹${i.price} • Stock: <strong style="color:${i.stock <= i.min ? 'var(--red)' : 'var(--green)'};">${i.stock}</strong></div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-light btn-sm" onclick="addStock('${i.id}', 1)">+1</button>
+          <button class="btn btn-blue btn-sm" onclick="addStock('${i.id}', 10)">+10</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function addStock(id, n) {
+    const it = data.items.find(i => i.id === id);
+    if (!it) return;
+    it.stock += n;
+    save();
+    renderStockList();
+    msg(`Added +${n} ${it.name}`);
+  }
+
+  function openAddItem() {
+    document.getElementById('modal-title').textContent = 'Add General Store Item';
+    document.getElementById('modal-content').innerHTML = `
+      <div style="display:grid; gap:10px;">
+        <input id="in-name" placeholder="Item Name (e.g. Basmati Rice 1kg)" />
+        <select id="in-cat">
+          <option>Groceries</option>
+          <option>Oil & Ghee</option>
+          <option>Dairy & Bakery</option>
+          <option>Snacks & Tea</option>
+          <option>Spices</option>
+          <option>Daily Care</option>
+        </select>
+        <input id="in-price" type="number" placeholder="Price (₹)" />
+        <input id="in-stock" type="number" placeholder="Available Stock" />
+        <button class="btn btn-blue" onclick="createItem()">Save Item</button>
+      </div>
+    `;
+    document.getElementById('modal').classList.add('open');
+  }
+
+  function createItem() {
+    const name = document.getElementById('in-name').value.trim();
+    const cat = document.getElementById('in-cat').value;
+    const price = Number(document.getElementById('in-price').value);
+    const stock = Number(document.getElementById('in-stock').value);
+    if (!name || !price) return msg('Enter name and price');
+    data.items.unshift({ id: 'i' + Date.now(), name, cat, price, stock: stock || 0, min: 5 });
+    save();
     closeModal();
-    renderCustomers();
-    toast(`Added ${name}`);
+    renderStockList();
+    msg('Item added');
   }
 
-  // ==================== STARTUP ====================
-  window.addEventListener('resize', drawMarketChart);
+  function fillCustomers() {
+    document.getElementById('cust-names').innerHTML = data.customers.map(c => `<option value="${c.name}">`).join('');
+  }
+
+  function renderKhataList() {
+    document.getElementById('khata-list').innerHTML = data.customers.map(c => `
+      <div class="list-row">
+        <div>
+          <strong>${c.name}</strong>
+          <div style="font-size:12px; color:var(--muted);">${c.phone || 'Regular Customer'}</div>
+        </div>
+        <div>
+          <strong style="color:${c.due > 0 ? 'var(--red)' : 'var(--green)'}; margin-right:8px;">₹${c.due}</strong>
+          ${c.due > 0 ? `<button class="btn btn-green btn-sm" onclick="clearDue('${c.id}')">Mark Paid</button>` : ''}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function clearDue(id) {
+    const c = data.customers.find(x => x.id === id);
+    if (!c) return;
+    c.due = 0;
+    save();
+    renderKhataList();
+    msg('Due cleared');
+  }
+
+  function openAddCust() {
+    document.getElementById('modal-title').textContent = 'Add Customer';
+    document.getElementById('modal-content').innerHTML = `
+      <div style="display:grid; gap:10px;">
+        <input id="c-name" placeholder="Customer Name" />
+        <input id="c-phone" type="tel" placeholder="Phone Number" />
+        <button class="btn btn-blue" onclick="createCust()">Save Customer</button>
+      </div>
+    `;
+    document.getElementById('modal').classList.add('open');
+  }
+
+  function createCust() {
+    const name = document.getElementById('c-name').value.trim();
+    const phone = document.getElementById('c-phone').value.trim();
+    if (!name) return msg('Enter customer name');
+    data.customers.push({ id: 'c' + Date.now(), name, phone, due: 0 });
+    save();
+    closeModal();
+    renderKhataList();
+    msg('Customer added');
+  }
+
+  window.addEventListener('resize', drawChart);
   window.addEventListener('DOMContentLoaded', () => {
-    renderDashboard();
-    setupChartScrubbing();
-    drawMarketChart();
+    renderHome();
+    initChartTouch();
+    drawChart();
   });
 </script>
 </body>
